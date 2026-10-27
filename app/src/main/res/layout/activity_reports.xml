@@ -176,58 +176,120 @@
             <!-- INCOME VS EXPENSE -->
             <!-- ================================= -->
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
-                android:text="Income vs Expense"
-                android:textColor="#111111"
-                android:textSize="19sp"
-                android:textStyle="bold"/>
 
-
-            <LinearLayout
+            <!-- REPORT TABS -->
+            <HorizontalScrollView
                 android:layout_width="match_parent"
-                android:layout_height="300dp"
-                android:layout_marginTop="10dp"
-                android:padding="10dp"
-                android:background="@drawable/bg_report_card">
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fillViewport="true"
+                android:scrollbars="none">
 
-                <com.github.mikephil.charting.charts.BarChart
-                    android:id="@+id/barChart"
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"/>
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:background="@drawable/bg_report_card"
+                    android:gravity="center_vertical"
+                    android:padding="4dp">
 
-            </LinearLayout>
+                    <TextView
+                        android:id="@+id/tabCategory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="◉ Category"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_report_tab_selected"/>
 
+                    <TextView
+                        android:id="@+id/tabMonthly"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="▥ Monthly"
+                        android:textColor="#666666"
+                        android:textSize="12sp"/>
 
-            <!-- ================================= -->
-            <!-- EXPENSE CATEGORY -->
-            <!-- ================================= -->
+                    <TextView
+                        android:id="@+id/tabDaily"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="⌁ Daily"
+                        android:textColor="#666666"
+                        android:textSize="12sp"/>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
-                android:text="Expense Categories"
-                android:textColor="#111111"
-                android:textSize="19sp"
-                android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/tabCompare"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="▥ Compare"
+                        android:textColor="#666666"
+                        android:textSize="12sp"/>
 
+                </LinearLayout>
+            </HorizontalScrollView>
 
+            <!-- CHART CARD -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="300dp"
-                android:layout_marginTop="10dp"
-                android:padding="10dp"
+                android:layout_marginTop="14dp"
+                android:padding="14dp"
+                android:orientation="vertical"
                 android:background="@drawable/bg_report_card">
+
+                <TextView
+                    android:id="@+id/tvChartTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Expense by Category"
+                    android:textColor="#222222"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:paddingBottom="8dp"/>
 
                 <com.github.mikephil.charting.charts.PieChart
                     android:id="@+id/pieChart"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"/>
+                    android:layout_height="0dp"
+                    android:layout_weight="1"/>
+
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/barChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:visibility="gone"/>
+
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/lineChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:visibility="gone"/>
+
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/compareChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:visibility="gone"/>
 
             </LinearLayout>
+
 
 
             <TextView
