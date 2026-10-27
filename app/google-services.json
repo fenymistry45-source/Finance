@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "956442555070",
+    "project_id": "finance-ai-12545",
+    "storage_bucket": "finance-ai-12545.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:956442555070:android:b1a5530d1745238053a4ef",
+        "android_client_info": {
+          "package_name": "com.example.financeai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCxNb0jZRMOHdI4wlqqtcqTGXL4BF4GPKU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
