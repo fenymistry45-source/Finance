@@ -38,6 +38,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import com.github.mikephil.charting.charts.LineChart;
+import com.github.mikephil.charting.data.Entry;
+import com.github.mikephil.charting.data.LineData;
+import com.github.mikephil.charting.data.LineDataSet;
+import com.github.mikephil.charting.components.XAxis;
+
 public class ReportsActivity extends BaseActivity {
 
     // ==============================
@@ -66,6 +72,13 @@ public class ReportsActivity extends BaseActivity {
 
     BarChart barChart;
     PieChart pieChart;
+    LineChart lineChart;
+    BarChart compareChart;
+    TextView tvChartTitle;
+    TextView tabCategory;
+    TextView tabMonthly;
+    TextView tabDaily;
+    TextView tabCompare;
 
     // ======================F========
     // DATA
@@ -125,6 +138,17 @@ public class ReportsActivity extends BaseActivity {
 
         pieChart =
                 findViewById(R.id.pieChart);
+
+        lineChart = findViewById(R.id.lineChart);
+        compareChart = findViewById(R.id.compareChart);
+        tvChartTitle = findViewById(R.id.tvChartTitle);
+
+        tabCategory = findViewById(R.id.tabCategory);
+        tabMonthly = findViewById(R.id.tabMonthly);
+        tabDaily = findViewById(R.id.tabDaily);
+        tabCompare = findViewById(R.id.tabCompare);
+
+        setupReportTabs();
 
 
         // Current month
@@ -191,7 +215,6 @@ public class ReportsActivity extends BaseActivity {
                     ) {
 
                         selectedMonth = position;
-
                         updateReport();
                     }
 
@@ -290,6 +313,216 @@ public class ReportsActivity extends BaseActivity {
 
         legend.setDrawInside(false);
     }
+
+
+    private void setupReportTabs() {
+
+        tabCategory.setOnClickListener(v -> selectReportTab("category"));
+        tabMonthly.setOnClickListener(v -> selectReportTab("monthly"));
+        tabDaily.setOnClickListener(v -> selectReportTab("daily"));
+        tabCompare.setOnClickListener(v -> selectReportTab("compare"));
+
+        selectReportTab("category");
+    }
+
+    private void selectReportTab(String tab) {
+
+        pieChart.setVisibility(View.GONE);
+        barChart.setVisibility(View.GONE);
+        lineChart.setVisibility(View.GONE);
+        compareChart.setVisibility(View.GONE);
+
+        categoryContainer.setVisibility(View.VISIBLE);
+        transactionContainer.setVisibility(View.VISIBLE);
+
+        tabCategory.setBackgroundResource(
+                R.drawable.bg_report_tab_unselected);
+        tabMonthly.setBackgroundResource(
+                R.drawable.bg_report_tab_unselected);
+        tabDaily.setBackgroundResource(
+                R.drawable.bg_report_tab_unselected);
+        tabCompare.setBackgroundResource(
+                R.drawable.bg_report_tab_unselected);
+
+        tabCategory.setTextColor(Color.GRAY);
+        tabMonthly.setTextColor(Color.GRAY);
+        tabDaily.setTextColor(Color.GRAY);
+        tabCompare.setTextColor(Color.GRAY);
+
+        TextView selectedTab;
+
+        switch (tab) {
+
+            case "monthly":
+                selectedTab = tabMonthly;
+                tvChartTitle.setText("Monthly Income vs Expense");
+                barChart.setVisibility(View.VISIBLE);
+                updateBarChartForReport();
+                break;
+
+            case "daily":
+                selectedTab = tabDaily;
+                tvChartTitle.setText("Daily Expense Trend");
+                lineChart.setVisibility(View.VISIBLE);
+                updateDailyChart();
+                break;
+
+            case "compare":
+                selectedTab = tabCompare;
+                tvChartTitle.setText("Income vs Expense Comparison");
+                compareChart.setVisibility(View.VISIBLE);
+                updateCompareChart();
+                break;
+
+            default:
+                selectedTab = tabCategory;
+                tvChartTitle.setText("Expense by Category");
+                pieChart.setVisibility(View.VISIBLE);
+                break;
+        }
+
+        selectedTab.setBackgroundResource(
+                R.drawable.bg_report_tab_selected);
+        selectedTab.setTextColor(Color.WHITE);
+    }
+
+    private List<QueryDocumentSnapshot> getSelectedMonthTransactions() {
+
+        List<QueryDocumentSnapshot> result = new ArrayList<>();
+
+        for (QueryDocumentSnapshot document : allTransactions) {
+            String date = document.getString("date");
+
+            if (isSelectedMonth(date)) {
+                result.add(document);
+            }
+        }
+
+        return result;
+    }
+
+    private void updateBarChartForReport() {
+
+        double income = 0;
+        double expense = 0;
+
+        for (QueryDocumentSnapshot document : getSelectedMonthTransactions()) {
+            double amount = getAmount(document);
+            String type = document.getString("type");
+
+            if ("income".equals(type)) {
+                income += amount;
+            } else if ("expense".equals(type)) {
+                expense += amount;
+            }
+        }
+
+        updateBarChart(income, expense);
+    }
+
+    private void updateDailyChart() {
+
+        Map<Integer, Double> dailyExpenses = new java.util.TreeMap<>();
+
+        Calendar calendar = Calendar.getInstance();
+        int daysInMonth = calendar.getActualMaximum(Calendar.DAY_OF_MONTH);
+
+        for (QueryDocumentSnapshot document : getSelectedMonthTransactions()) {
+
+            if (!"expense".equals(document.getString("type"))) {
+                continue;
+            }
+
+            String date = document.getString("date");
+
+            try {
+                String[] parts = date.split("/");
+                int day = Integer.parseInt(parts[0]);
+
+                dailyExpenses.put(
+                        day,
+                        dailyExpenses.getOrDefault(day, 0.0)
+                                + getAmount(document)
+                );
+
+            } catch (Exception ignored) {
+            }
+        }
+
+        ArrayList<Entry> entries = new ArrayList<>();
+        ArrayList<String> labels = new ArrayList<>();
+
+        for (int day = 1; day <= daysInMonth; day++) {
+            entries.add(new Entry(
+                    day,
+                    dailyExpenses.getOrDefault(day, 0.0).floatValue()
+            ));
+            labels.add(String.valueOf(day));
+        }
+
+        LineDataSet dataSet = new LineDataSet(entries, "Daily Expenses");
+        dataSet.setColor(Color.rgb(33, 150, 243));
+        dataSet.setCircleColor(Color.rgb(255, 152, 0));
+        dataSet.setLineWidth(2f);
+        dataSet.setCircleRadius(3f);
+        dataSet.setValueTextSize(9f);
+        dataSet.setDrawValues(false);
+
+        lineChart.setData(new LineData(dataSet));
+        lineChart.getDescription().setEnabled(false);
+        lineChart.getAxisRight().setEnabled(false);
+        lineChart.getAxisLeft().setAxisMinimum(0);
+        lineChart.getXAxis().setPosition(XAxis.XAxisPosition.BOTTOM);
+        lineChart.getXAxis().setGranularity(1f);
+        lineChart.getXAxis().setLabelCount(Math.min(daysInMonth, 10));
+        lineChart.getXAxis().setValueFormatter(
+                new IndexAxisValueFormatter(labels)
+        );
+        lineChart.invalidate();
+    }
+
+    private void updateCompareChart() {
+
+        double income = 0;
+        double expense = 0;
+
+        for (QueryDocumentSnapshot document : getSelectedMonthTransactions()) {
+
+            double amount = getAmount(document);
+            String type = document.getString("type");
+
+            if ("income".equals(type)) {
+                income += amount;
+            } else if ("expense".equals(type)) {
+                expense += amount;
+            }
+        }
+
+        ArrayList<BarEntry> entries = new ArrayList<>();
+        entries.add(new BarEntry(0, (float) income));
+        entries.add(new BarEntry(1, (float) expense));
+
+        BarDataSet dataSet = new BarDataSet(entries, "Comparison");
+        dataSet.setColors(
+                Color.rgb(11, 143, 77),
+                Color.rgb(244, 67, 54)
+        );
+        dataSet.setValueTextSize(12f);
+
+        compareChart.setData(new BarData(dataSet));
+        compareChart.getDescription().setEnabled(false);
+        compareChart.getAxisRight().setEnabled(false);
+        compareChart.getAxisLeft().setAxisMinimum(0);
+        compareChart.getXAxis().setPosition(XAxis.XAxisPosition.BOTTOM);
+        compareChart.getXAxis().setGranularity(1f);
+        compareChart.getXAxis().setValueFormatter(
+                new IndexAxisValueFormatter(
+                        new String[]{"Income", "Expense"}
+                )
+        );
+        compareChart.invalidate();
+    }
+
 
 
     // =========================================================
@@ -492,6 +725,14 @@ public class ReportsActivity extends BaseActivity {
         updateTransactions(
                 monthTransactions
         );
+
+        if (lineChart != null && lineChart.getVisibility() == View.VISIBLE) {
+            updateDailyChart();
+        }
+
+        if (compareChart != null && compareChart.getVisibility() == View.VISIBLE) {
+            updateCompareChart();
+        }
     }
 
 
