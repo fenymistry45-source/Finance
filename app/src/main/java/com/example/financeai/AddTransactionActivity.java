@@ -171,11 +171,11 @@ public class AddTransactionActivity extends BaseActivity {
 
         // Text Colors
         tvExpense.setTextColor(
-                getColor(android.R.color.holo_red_dark)
+                ThemeManager.getExpenseColor(this)
         );
 
         tvIncome.setTextColor(
-                getColor(android.R.color.darker_gray)
+                ThemeManager.getTextSecondaryColor(this)
         );
 
         // Expense Categories
@@ -212,11 +212,11 @@ public class AddTransactionActivity extends BaseActivity {
 
         // Text Colors
         tvIncome.setTextColor(
-                getColor(android.R.color.holo_green_dark)
+                ThemeManager.getIncomeColor(this)
         );
 
         tvExpense.setTextColor(
-                getColor(android.R.color.darker_gray)
+                ThemeManager.getTextSecondaryColor(this)
         );
 
         // Income Categories

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FA"
+    android:background="?attr/appBackgroundColor"
     android:fillViewport="true">
 
     <LinearLayout
@@ -13,7 +13,6 @@
         android:padding="20dp">
 
         <!-- Header -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -24,7 +23,8 @@
                 android:layout_width="45dp"
                 android:layout_height="45dp"
                 android:padding="10dp"
-                android:src="@android:drawable/ic_media_previous" />
+                android:src="@android:drawable/ic_media_previous"
+                app:tint="?attr/textColorPrimary" />
 
             <TextView
                 android:layout_width="0dp"
@@ -32,7 +32,7 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:text="Edit Profile"
-                android:textColor="#17202A"
+                android:textColor="?attr/textColorPrimary"
                 android:textSize="22sp"
                 android:textStyle="bold" />
 
@@ -43,7 +43,6 @@
         </LinearLayout>
 
         <!-- Profile Icon -->
-
         <TextView
             android:id="@+id/tvEditInitial"
             android:layout_width="90dp"
@@ -58,17 +57,14 @@
             android:textStyle="bold" />
 
         <!-- Name Label -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="35dp"
             android:text="Full Name"
-            android:textColor="#17202A"
+            android:textColor="?attr/textColorPrimary"
             android:textSize="15sp"
             android:textStyle="bold" />
-
-        <!-- Name -->
 
         <EditText
             android:id="@+id/etName"
@@ -79,22 +75,19 @@
             android:hint="Enter your name"
             android:inputType="textPersonName"
             android:padding="15dp"
-            android:textColor="#17202A"
-            android:textColorHint="#9CA3AF"
+            android:textColor="?attr/inputTextColor"
+            android:textColorHint="?attr/inputHintColor"
             android:textSize="16sp" />
 
         <!-- Email Label -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             android:text="Email"
-            android:textColor="#17202A"
+            android:textColor="?attr/textColorPrimary"
             android:textSize="15sp"
             android:textStyle="bold" />
-
-        <!-- Email -->
 
         <EditText
             android:id="@+id/etEmail"
@@ -104,20 +97,19 @@
             android:background="@drawable/bg_profile_item"
             android:enabled="false"
             android:padding="15dp"
-            android:textColor="#6B7280"
+            android:textColor="?attr/textColorSecondary"
             android:textSize="16sp" />
 
         <!-- Save Button -->
-
         <Button
             android:id="@+id/btnSaveProfile"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:layout_marginTop="35dp"
-            android:backgroundTint="#0B8F4D"
+            android:backgroundTint="?attr/primaryColor"
             android:text="Save Changes"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
+            android:textColor="?attr/buttonTextColor"
             android:textSize="16sp"
             android:textStyle="bold" />
 

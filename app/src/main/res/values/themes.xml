@@ -1,9 +1,127 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
+    <!-- Base FinanceAI Theme -->
     <style name="Base.Theme.FinanceAI" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
     </style>
 
-    <style name="Theme.FinanceAI" parent="Base.Theme.FinanceAI" />
+    <style name="Theme.FinanceAI" parent="Theme.FinanceAI.GoldenBlack" />
+
+    <!-- Theme 1: Golden Black (Default) -->
+    <style name="Theme.FinanceAI.GoldenBlack" parent="Base.Theme.FinanceAI">
+        <item name="appBackgroundColor">@color/theme_gold_background</item>
+        <item name="cardBackgroundColor">@color/theme_gold_card</item>
+        <item name="cardStrokeColor">@color/theme_gold_card_stroke</item>
+        <item name="primaryColor">@color/theme_gold_primary</item>
+        <item name="accentColor">@color/theme_gold_accent</item>
+        <item name="textColorPrimary">@color/theme_gold_text_primary</item>
+        <item name="textColorSecondary">@color/theme_gold_text_secondary</item>
+        <item name="buttonTextColor">@color/theme_gold_button_text</item>
+        <item name="incomeColor">@color/theme_gold_income</item>
+        <item name="expenseColor">@color/theme_gold_expense</item>
+        <item name="selectedNavItemBg">@color/theme_gold_nav_selected_bg</item>
+        <item name="navItemColor">@color/theme_gold_primary</item>
+        <item name="inputBgColor">@color/theme_gold_input_bg</item>
+        <item name="inputTextColor">@color/theme_gold_text_primary</item>
+        <item name="inputHintColor">@color/theme_gold_text_secondary</item>
+        <item name="dividerColor">@color/theme_gold_card_stroke</item>
+
+        <item name="colorPrimary">@color/theme_gold_primary</item>
+        <item name="colorSecondary">@color/theme_gold_accent</item>
+        <item name="android:colorBackground">@color/theme_gold_background</item>
+        <item name="colorSurface">@color/theme_gold_card</item>
+        <item name="colorOnSurface">@color/theme_gold_text_primary</item>
+        <item name="android:statusBarColor">@color/theme_gold_background</item>
+        <item name="android:navigationBarColor">@color/theme_gold_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Theme 2: White / Light -->
+    <style name="Theme.FinanceAI.White" parent="Base.Theme.FinanceAI">
+        <item name="appBackgroundColor">@color/theme_white_background</item>
+        <item name="cardBackgroundColor">@color/theme_white_card</item>
+        <item name="cardStrokeColor">@color/theme_white_card_stroke</item>
+        <item name="primaryColor">@color/theme_white_primary</item>
+        <item name="accentColor">@color/theme_white_accent</item>
+        <item name="textColorPrimary">@color/theme_white_text_primary</item>
+        <item name="textColorSecondary">@color/theme_white_text_secondary</item>
+        <item name="buttonTextColor">@color/theme_white_button_text</item>
+        <item name="incomeColor">@color/theme_white_income</item>
+        <item name="expenseColor">@color/theme_white_expense</item>
+        <item name="selectedNavItemBg">@color/theme_white_nav_selected_bg</item>
+        <item name="navItemColor">@color/theme_white_primary</item>
+        <item name="inputBgColor">@color/theme_white_input_bg</item>
+        <item name="inputTextColor">@color/theme_white_text_primary</item>
+        <item name="inputHintColor">@color/theme_white_text_secondary</item>
+        <item name="dividerColor">@color/theme_white_card_stroke</item>
+
+        <item name="colorPrimary">@color/theme_white_primary</item>
+        <item name="colorSecondary">@color/theme_white_accent</item>
+        <item name="android:colorBackground">@color/theme_white_background</item>
+        <item name="colorSurface">@color/theme_white_card</item>
+        <item name="colorOnSurface">@color/theme_white_text_primary</item>
+        <item name="android:statusBarColor">@color/theme_white_background</item>
+        <item name="android:navigationBarColor">@color/theme_white_card</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Theme 3: Pure Black -->
+    <style name="Theme.FinanceAI.PureBlack" parent="Base.Theme.FinanceAI">
+        <item name="appBackgroundColor">@color/theme_black_background</item>
+        <item name="cardBackgroundColor">@color/theme_black_card</item>
+        <item name="cardStrokeColor">@color/theme_black_card_stroke</item>
+        <item name="primaryColor">@color/theme_black_primary</item>
+        <item name="accentColor">@color/theme_black_accent</item>
+        <item name="textColorPrimary">@color/theme_black_text_primary</item>
+        <item name="textColorSecondary">@color/theme_black_text_secondary</item>
+        <item name="buttonTextColor">@color/theme_black_button_text</item>
+        <item name="incomeColor">@color/theme_black_income</item>
+        <item name="expenseColor">@color/theme_black_expense</item>
+        <item name="selectedNavItemBg">@color/theme_black_nav_selected_bg</item>
+        <item name="navItemColor">@color/theme_black_primary</item>
+        <item name="inputBgColor">@color/theme_black_input_bg</item>
+        <item name="inputTextColor">@color/theme_black_text_primary</item>
+        <item name="inputHintColor">@color/theme_black_text_secondary</item>
+        <item name="dividerColor">@color/theme_black_card_stroke</item>
+
+        <item name="colorPrimary">@color/theme_black_primary</item>
+        <item name="colorSecondary">@color/theme_black_accent</item>
+        <item name="android:colorBackground">@color/theme_black_background</item>
+        <item name="colorSurface">@color/theme_black_card</item>
+        <item name="colorOnSurface">@color/theme_black_text_primary</item>
+        <item name="android:statusBarColor">@color/theme_black_background</item>
+        <item name="android:navigationBarColor">@color/theme_black_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Theme 4: Purple Peach -->
+    <style name="Theme.FinanceAI.PurplePeach" parent="Base.Theme.FinanceAI">
+        <item name="appBackgroundColor">@color/theme_purple_background</item>
+        <item name="cardBackgroundColor">@color/theme_purple_card</item>
+        <item name="cardStrokeColor">@color/theme_purple_card_stroke</item>
+        <item name="primaryColor">@color/theme_purple_primary</item>
+        <item name="accentColor">@color/theme_purple_accent</item>
+        <item name="textColorPrimary">@color/theme_purple_text_primary</item>
+        <item name="textColorSecondary">@color/theme_purple_text_secondary</item>
+        <item name="buttonTextColor">@color/theme_purple_button_text</item>
+        <item name="incomeColor">@color/theme_purple_income</item>
+        <item name="expenseColor">@color/theme_purple_expense</item>
+        <item name="selectedNavItemBg">@color/theme_purple_nav_selected_bg</item>
+        <item name="navItemColor">@color/theme_purple_primary</item>
+        <item name="inputBgColor">@color/theme_purple_input_bg</item>
+        <item name="inputTextColor">@color/theme_purple_text_primary</item>
+        <item name="inputHintColor">@color/theme_purple_text_secondary</item>
+        <item name="dividerColor">@color/theme_purple_card_stroke</item>
+
+        <item name="colorPrimary">@color/theme_purple_primary</item>
+        <item name="colorSecondary">@color/theme_purple_accent</item>
+        <item name="android:colorBackground">@color/theme_purple_background</item>
+        <item name="colorSurface">@color/theme_purple_card</item>
+        <item name="colorOnSurface">@color/theme_purple_text_primary</item>
+        <item name="android:statusBarColor">@color/theme_purple_background</item>
+        <item name="android:navigationBarColor">@color/theme_purple_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
 </resources>

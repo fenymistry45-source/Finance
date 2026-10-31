@@ -1,5 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Base Colors -->
+    <color name="background">#17191B</color>
+    <color name="card_background">#242629</color>
+    <color name="primary">#D9A45B</color>
+    <color name="accent">#F2C879</color>
+    <color name="text_primary">#F5F2EA</color>
+    <color name="text_secondary">#929292</color>
+    <color name="selected_item">#3A3329</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#17191B</color>
+    <color name="gray">#929292</color>
+
+    <!-- Theme 1: Golden Black (Default) -->
+    <color name="theme_gold_background">#17191B</color>
+    <color name="theme_gold_card">#242629</color>
+    <color name="theme_gold_card_stroke">#33373B</color>
+    <color name="theme_gold_primary">#D9A45B</color>
+    <color name="theme_gold_accent">#F2C879</color>
+    <color name="theme_gold_text_primary">#F5F2EA</color>
+    <color name="theme_gold_text_secondary">#929292</color>
+    <color name="theme_gold_nav_selected_bg">#3A3329</color>
+    <color name="theme_gold_input_bg">#1E2023</color>
+    <color name="theme_gold_button_text">#17191B</color>
+    <color name="theme_gold_income">#D9A45B</color>
+    <color name="theme_gold_expense">#F1AA9B</color>
+
+    <!-- Theme 2: White / Light -->
+    <color name="theme_white_background">#FFFFFF</color>
+    <color name="theme_white_card">#F5F5F5</color>
+    <color name="theme_white_card_stroke">#E0E0E0</color>
+    <color name="theme_white_primary">#D9A45B</color>
+    <color name="theme_white_accent">#F2C879</color>
+    <color name="theme_white_text_primary">#17191B</color>
+    <color name="theme_white_text_secondary">#757575</color>
+    <color name="theme_white_nav_selected_bg">#FFF0D9</color>
+    <color name="theme_white_input_bg">#EAEAEA</color>
+    <color name="theme_white_button_text">#17191B</color>
+    <color name="theme_white_income">#B88230</color>
+    <color name="theme_white_expense">#C62828</color>
+
+    <!-- Theme 3: Pure Black -->
+    <color name="theme_black_background">#000000</color>
+    <color name="theme_black_card">#1C1C1C</color>
+    <color name="theme_black_card_stroke">#2C2C2C</color>
+    <color name="theme_black_primary">#FFFFFF</color>
+    <color name="theme_black_accent">#D9A45B</color>
+    <color name="theme_black_text_primary">#FFFFFF</color>
+    <color name="theme_black_text_secondary">#B0B0B0</color>
+    <color name="theme_black_nav_selected_bg">#333333</color>
+    <color name="theme_black_input_bg">#121212</color>
+    <color name="theme_black_button_text">#000000</color>
+    <color name="theme_black_income">#F2C879</color>
+    <color name="theme_black_expense">#F1AA9B</color>
+
+    <!-- Theme 4: Purple Peach -->
+    <color name="purple_primary">#FF312C51</color>
+    <color name="purple_secondary">#FF48426D</color>
+    <color name="purple_peach">#FFF0C38E</color>
+    <color name="purple_coral">#FFF1AA9B</color>
+
+    <color name="theme_purple_background">#312C51</color>
+    <color name="theme_purple_card">#48426D</color>
+    <color name="theme_purple_card_stroke">#5A5385</color>
+    <color name="theme_purple_primary">#F0C38E</color>
+    <color name="theme_purple_accent">#F1AA9B</color>
+    <color name="theme_purple_text_primary">#FFFFFF</color>
+    <color name="theme_purple_text_secondary">#D0CCDF</color>
+    <color name="theme_purple_nav_selected_bg">#48426D</color>
+    <color name="theme_purple_input_bg">#3D3761</color>
+    <color name="theme_purple_button_text">#312C51</color>
+    <color name="theme_purple_income">#F0C38E</color>
+    <color name="theme_purple_expense">#F1AA9B</color>
+
+    <!-- Functional Fallback Colors -->
+    <color name="income_green">#009E53</color>
+    <color name="expense_red">#F44336</color>
 </resources>

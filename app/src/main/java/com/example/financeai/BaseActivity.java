@@ -1,6 +1,7 @@
 package com.example.financeai;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -16,6 +17,7 @@ public class BaseActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
 
         getWindow().setSoftInputMode(
@@ -42,38 +44,35 @@ public class BaseActivity extends AppCompatActivity {
         super.setContentView(baseLayout);
     }
 
-
     @Override
     protected void onResume() {
         super.onResume();
 
         if (bottomNavigation != null) {
-
             if (this instanceof DashboardActivity) {
                 bottomNavigation.setSelectedItemId(R.id.nav_home);
-
             } else if (this instanceof ReportsActivity) {
                 bottomNavigation.setSelectedItemId(R.id.nav_reports);
-
             } else if (this instanceof AddTransactionActivity) {
                 bottomNavigation.setSelectedItemId(R.id.nav_add);
-
             } else if (this instanceof AIAssistantActivity) {
                 bottomNavigation.setSelectedItemId(R.id.nav_ai);
-
             } else if (this instanceof ProfileActivity) {
                 bottomNavigation.setSelectedItemId(R.id.nav_profile);
             }
         }
     }
-    protected void setupBottomNavigation(int selectedItemId) {
 
+    protected void setupBottomNavigation(int selectedItemId) {
         bottomNavigation = findViewById(R.id.bottomNavigation);
 
         if (bottomNavigation != null) {
+            ColorStateList colorStateList = ThemeManager.getNavColorStateList(this);
+            bottomNavigation.setItemIconTintList(colorStateList);
+            bottomNavigation.setItemTextColor(colorStateList);
+            bottomNavigation.setBackgroundColor(ThemeManager.getCardBackgroundColor(this));
 
             bottomNavigation.setOnItemSelectedListener(item -> {
-
                 int id = item.getItemId();
 
                 if (id == selectedItemId) {
@@ -84,16 +83,12 @@ public class BaseActivity extends AppCompatActivity {
 
                 if (id == R.id.nav_home) {
                     intent = new Intent(this, DashboardActivity.class);
-
                 } else if (id == R.id.nav_reports) {
                     intent = new Intent(this, ReportsActivity.class);
-
                 } else if (id == R.id.nav_add) {
                     intent = new Intent(this, AddTransactionActivity.class);
-
                 } else if (id == R.id.nav_ai) {
                     intent = new Intent(this, AIAssistantActivity.class);
-
                 } else if (id == R.id.nav_profile) {
                     intent = new Intent(this, ProfileActivity.class);
                 }
@@ -107,13 +102,11 @@ public class BaseActivity extends AppCompatActivity {
                 return false;
             });
 
-            // IMPORTANT: listener set thay pachhi selected icon set karo
             bottomNavigation.setSelectedItemId(selectedItemId);
         }
     }
 
     protected void setupKeyboardNavigation() {
-
         if (bottomNavigation == null) {
             bottomNavigation = findViewById(R.id.bottomNavigation);
         }
@@ -125,7 +118,6 @@ public class BaseActivity extends AppCompatActivity {
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(
                 getWindow().getDecorView(),
                 (v, insets) -> {
-
                     boolean keyboardVisible =
                             insets.isVisible(
                                     androidx.core.view.WindowInsetsCompat.Type.ime()

@@ -21,6 +21,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
@@ -33,61 +34,37 @@ public class MainActivity extends AppCompatActivity {
 
         mAuth = FirebaseAuth.getInstance();
 
-        // LOGIN
         btnLogin.setOnClickListener(v -> {
-
             String email = etEmail.getText().toString().trim();
             String password = etPassword.getText().toString().trim();
 
             if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this,
-                        "Please enter email and password",
-                        Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             mAuth.signInWithEmailAndPassword(email, password)
                     .addOnCompleteListener(task -> {
-
                         if (task.isSuccessful()) {
-
-                            Toast.makeText(this,
-                                    "Login successful!",
-                                    Toast.LENGTH_SHORT).show();
-
-                            Intent intent = new Intent(
-                                    MainActivity.this,
-                                    DashboardActivity.class
-                            );
-
+                            Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
                             startActivity(intent);
                             finish();
-
                         } else {
-
-                            Toast.makeText(this,
-                                    "Login failed: " +
-                                            task.getException().getMessage(),
+                            Toast.makeText(this, "Login failed: " +
+                                            (task.getException() != null ? task.getException().getMessage() : ""),
                                     Toast.LENGTH_LONG).show();
                         }
                     });
         });
 
-        // SIGN UP
         tvSignup.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    SignUpActivity.class
-            );
+            Intent intent = new Intent(MainActivity.this, SignUpActivity.class);
             startActivity(intent);
         });
 
-        // FORGOT PASSWORD
         tvForgotPassword.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    ForgotPasswordActivity.class
-            );
+            Intent intent = new Intent(MainActivity.this, ForgotPasswordActivity.class);
             startActivity(intent);
         });
     }

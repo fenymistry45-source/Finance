@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:background="?attr/appBackgroundColor"
     android:fitsSystemWindows="true"
-    android:background="#F5F7FA">
+    android:orientation="vertical">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -21,12 +20,11 @@
             android:padding="20dp">
 
             <!-- Header -->
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Finance AI"
-                android:textColor="#0B8F4D"
+                android:textColor="?attr/primaryColor"
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
@@ -36,16 +34,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Welcome back!"
-                android:textColor="#777777"
+                android:textColor="?attr/textColorSecondary"
                 android:textSize="15sp" />
 
             <!-- Monthly Expense Card -->
-
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="198dp"
                 android:layout_marginTop="20dp"
-                app:cardBackgroundColor="#0B8F4D"
+                app:cardBackgroundColor="?attr/primaryColor"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="5dp">
 
@@ -59,7 +56,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Monthly Expense"
-                        android:textColor="#FFFFFF"
+                        android:textColor="?attr/buttonTextColor"
                         android:textSize="16sp" />
 
                     <TextView
@@ -68,7 +65,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="₹0"
-                        android:textColor="#FFFFFF"
+                        android:textColor="?attr/buttonTextColor"
                         android:textSize="32sp"
                         android:textStyle="bold" />
 
@@ -83,7 +80,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Budget Used"
-                            android:textColor="#FFFFFF"
+                            android:textColor="?attr/buttonTextColor"
                             android:textSize="15sp" />
 
                         <TextView
@@ -91,7 +88,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0%"
-                            android:textColor="#FFFFFF"
+                            android:textColor="?attr/buttonTextColor"
                             android:textSize="15sp" />
 
                     </LinearLayout>
@@ -104,7 +101,7 @@
                         android:layout_marginTop="10dp"
                         android:max="100"
                         android:progress="0"
-                        android:progressTint="#FFFFFF" />
+                        android:progressTint="?attr/buttonTextColor" />
 
                     <TextView
                         android:id="@+id/tvRemaining"
@@ -112,7 +109,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="Remaining: ₹0"
-                        android:textColor="#E8FFF2"
+                        android:textColor="?attr/buttonTextColor"
                         android:textSize="14sp" />
 
                 </LinearLayout>
@@ -121,7 +118,6 @@
 
 
             <!-- Income Expense Savings -->
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -129,13 +125,12 @@
                 android:orientation="horizontal">
 
                 <!-- Income -->
-
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="124dp"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="?attr/cardBackgroundColor"
                     app:cardCornerRadius="18dp"
                     app:cardElevation="1dp">
 
@@ -149,7 +144,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="INCOME"
-                            android:textColor="#8A94A6"
+                            android:textColor="?attr/textColorSecondary"
                             android:textSize="12sp" />
 
                         <TextView
@@ -158,7 +153,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:text="₹0"
-                            android:textColor="#0B8F4D"
+                            android:textColor="?attr/incomeColor"
                             android:textSize="20sp"
                             android:textStyle="bold" />
 
@@ -166,16 +161,14 @@
 
                 </com.google.android.material.card.MaterialCardView>
 
-
                 <!-- Expense -->
-
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="124dp"
                     android:layout_marginStart="3dp"
                     android:layout_marginEnd="3dp"
                     android:layout_weight="1"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="?attr/cardBackgroundColor"
                     app:cardCornerRadius="18dp"
                     app:cardElevation="1dp">
 
@@ -189,7 +182,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="EXPENSE"
-                            android:textColor="#8A94A6"
+                            android:textColor="?attr/textColorSecondary"
                             android:textSize="12sp" />
 
                         <TextView
@@ -198,7 +191,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:text="₹0"
-                            android:textColor="#F44336"
+                            android:textColor="?attr/expenseColor"
                             android:textSize="20sp"
                             android:textStyle="bold" />
 
@@ -206,15 +199,13 @@
 
                 </com.google.android.material.card.MaterialCardView>
 
-
                 <!-- Savings -->
-
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="124dp"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="?attr/cardBackgroundColor"
                     app:cardCornerRadius="18dp"
                     app:cardElevation="1dp">
 
@@ -228,7 +219,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="SAVINGS"
-                            android:textColor="#8A94A6"
+                            android:textColor="?attr/textColorSecondary"
                             android:textSize="12sp" />
 
                         <TextView
@@ -237,7 +228,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:text="₹0"
-                            android:textColor="#009E53"
+                            android:textColor="?attr/incomeColor"
                             android:textSize="20sp"
                             android:textStyle="bold" />
 
@@ -247,9 +238,7 @@
 
             </LinearLayout>
 
-
             <!-- Recent Transactions Header -->
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -261,7 +250,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Recent Transactions"
-                    android:textColor="#111111"
+                    android:textColor="?attr/textColorPrimary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -270,33 +259,31 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="View All →"
-                    android:textColor="#0B8F4D"
+                    android:textColor="?attr/primaryColor"
                     android:textSize="14sp" />
 
             </LinearLayout>
 
-
             <!-- Transactions -->
-
             <LinearLayout
                 android:id="@+id/transactionContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:orientation="vertical"
                 android:divider="?android:attr/dividerVertical"
-                android:showDividers="middle"
-                android:dividerPadding="6dp">
+                android:dividerPadding="6dp"
+                android:orientation="vertical"
+                android:showDividers="middle">
 
                 <TextView
                     android:id="@+id/tvNoTransactions"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="#FFFFFF"
+                    android:background="@drawable/bg_white_card"
                     android:gravity="center"
                     android:padding="24dp"
                     android:text="No transactions yet"
-                    android:textColor="#777777"
+                    android:textColor="?attr/textColorSecondary"
                     android:textSize="15sp" />
 
             </LinearLayout>

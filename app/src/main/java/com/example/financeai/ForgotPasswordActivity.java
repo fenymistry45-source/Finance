@@ -1,4 +1,3 @@
-
 package com.example.financeai;
 
 import android.content.Intent;
@@ -22,20 +21,17 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_forgot_password);
 
-        // Connect XML views
         etResetEmail = findViewById(R.id.etResetEmail);
         btnResetPassword = findViewById(R.id.btnResetPassword);
         tvBackToLogin = findViewById(R.id.tvBackToLogin);
 
-        // Firebase Authentication
         mAuth = FirebaseAuth.getInstance();
 
-        // Send Reset Email
         btnResetPassword.setOnClickListener(v -> {
-
             String email = etResetEmail.getText().toString().trim();
 
             if (email.isEmpty()) {
@@ -45,34 +41,19 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
             mAuth.sendPasswordResetEmail(email)
                     .addOnCompleteListener(task -> {
-
                         if (task.isSuccessful()) {
-
-                            Toast.makeText(
-                                    ForgotPasswordActivity.this,
-                                    "Password reset email sent!",
-                                    Toast.LENGTH_LONG
-                            ).show();
-
+                            Toast.makeText(ForgotPasswordActivity.this,
+                                    "Password reset email sent!", Toast.LENGTH_LONG).show();
                         } else {
-
-                            Toast.makeText(
-                                    ForgotPasswordActivity.this,
-                                    "Failed: " + task.getException().getMessage(),
-                                    Toast.LENGTH_LONG
-                            ).show();
+                            Toast.makeText(ForgotPasswordActivity.this, "Failed: " +
+                                            (task.getException() != null ? task.getException().getMessage() : ""),
+                                    Toast.LENGTH_LONG).show();
                         }
                     });
         });
 
-
         tvBackToLogin.setOnClickListener(v -> {
-
-            Intent intent = new Intent(
-                    ForgotPasswordActivity.this,
-                    MainActivity.class
-            );
-
+            Intent intent = new Intent(ForgotPasswordActivity.this, MainActivity.class);
             startActivity(intent);
             finish();
         });

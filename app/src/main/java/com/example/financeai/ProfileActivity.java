@@ -9,7 +9,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.content.Intent;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -19,22 +18,27 @@ public class ProfileActivity extends BaseActivity {
 
     private TextView tvProfileName;
     private TextView tvProfileEmail;
-    private TextView tvProfileInitial,about;
+    private TextView tvProfileInitial, about;
 
-    TextView security;
+    private TextView security;
     private ImageView ivEditProfile;
     private LinearLayout layoutEditProfile;
+    private LinearLayout layoutAppTheme;
 
     private Button btnLogout;
 
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
 
+    private int currentThemeId;
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
+
+        currentThemeId = ThemeManager.getSavedTheme(this);
 
         // Firebase
         mAuth = FirebaseAuth.getInstance();
@@ -45,43 +49,56 @@ public class ProfileActivity extends BaseActivity {
         tvProfileEmail = findViewById(R.id.tvProfileEmail);
         tvProfileInitial = findViewById(R.id.tvProfileInitial);
 
-        about=findViewById(R.id.about);
-        security=findViewById(R.id.security);
-
-
+        about = findViewById(R.id.about);
+        security = findViewById(R.id.security);
 
         ivEditProfile = findViewById(R.id.ivEditProfile);
         layoutEditProfile = findViewById(R.id.layoutEditProfile);
+        layoutAppTheme = findViewById(R.id.layoutAppTheme);
 
         btnLogout = findViewById(R.id.btnLogout);
 
         setupBottomNavigation(R.id.nav_profile);
 
+        // App Theme click
+        if (layoutAppTheme != null) {
+            layoutAppTheme.setOnClickListener(v -> {
+                Intent intent = new Intent(ProfileActivity.this, ThemeSelectionActivity.class);
+                startActivity(intent);
+            });
+        }
 
         // Notifications
         LinearLayout layoutNotifications = findViewById(R.id.layoutNotifications);
-
-        layoutNotifications.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    ProfileActivity.this,
-                    NotificationActivity.class
-            );
-            startActivity(intent);
-        });
-
-        security.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                Intent intent = new Intent(
-                        ProfileActivity.this,
-                        SecurityActivity.class
-                );
-
+        if (layoutNotifications != null) {
+            layoutNotifications.setOnClickListener(v -> {
+                Intent intent = new Intent(ProfileActivity.this, NotificationActivity.class);
                 startActivity(intent);
-            }
-        });
+            });
+        }
 
+        if (security != null) {
+            security.setOnClickListener(v -> {
+                Intent intent = new Intent(ProfileActivity.this, SecurityActivity.class);
+                startActivity(intent);
+            });
+        }
+
+        View layoutSecurity = findViewById(R.id.layoutSecurity);
+        if (layoutSecurity != null) {
+            layoutSecurity.setOnClickListener(v -> {
+                Intent intent = new Intent(ProfileActivity.this, SecurityActivity.class);
+                startActivity(intent);
+            });
+        }
+
+        View layoutAbout = findViewById(R.id.layoutAbout);
+        if (layoutAbout != null) {
+            layoutAbout.setOnClickListener(v -> {
+                Intent intent = new Intent(ProfileActivity.this, AboutFinanceActivity.class);
+                startActivity(intent);
+            });
+        }
 
         // Load current user
         loadUserProfile();
@@ -97,122 +114,83 @@ public class ProfileActivity extends BaseActivity {
             startActivity(intent);
         });
 
-        //about
-        about.setOnClickListener(v -> {
-            Intent intent = new Intent(ProfileActivity.this, AboutFinanceActivity.class);
-            startActivity(intent);
-        });
+        // about
+        if (about != null) {
+            about.setOnClickListener(v -> {
+                Intent intent = new Intent(ProfileActivity.this, AboutFinanceActivity.class);
+                startActivity(intent);
+            });
+        }
 
         // Logout
         btnLogout.setOnClickListener(v -> logoutUser());
     }
 
-    // ==========================================
-    // LOAD USER PROFILE
-    // ==========================================
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (currentThemeId != ThemeManager.getSavedTheme(this)) {
+            currentThemeId = ThemeManager.getSavedTheme(this);
+            recreate();
+        }
+    }
 
     private void loadUserProfile() {
-
         FirebaseUser currentUser = mAuth.getCurrentUser();
 
         if (currentUser == null) {
-
             goToLogin();
-
             return;
         }
 
-        // Email from Firebase Authentication
         String email = currentUser.getEmail();
 
         if (email != null && !email.isEmpty()) {
             tvProfileEmail.setText(email);
         }
 
-        // Default name
         tvProfileName.setText("User");
-
-        // Default initial
         tvProfileInitial.setText("U");
 
-        // Firestore user document
         String uid = currentUser.getUid();
 
         db.collection("users")
                 .document(uid)
                 .get()
                 .addOnSuccessListener(documentSnapshot -> {
-
                     if (documentSnapshot.exists()) {
-
-                        // Try to get name
                         String name = documentSnapshot.getString("name");
 
-                        // Some projects may use fullName
                         if (name == null || name.trim().isEmpty()) {
                             name = documentSnapshot.getString("fullName");
                         }
 
                         if (name != null && !name.trim().isEmpty()) {
-
                             name = name.trim();
-
                             tvProfileName.setText(name);
-
-                            // First letter
-                            String firstLetter =
-                                    name.substring(0, 1).toUpperCase();
-
+                            String firstLetter = name.substring(0, 1).toUpperCase();
                             tvProfileInitial.setText(firstLetter);
                         }
                     }
-
                 })
-                .addOnFailureListener(e -> {
-
-                    Toast.makeText(
-                            ProfileActivity.this,
-                            "Unable to load profile",
-                            Toast.LENGTH_SHORT
-                    ).show();
-                });
+                .addOnFailureListener(e -> Toast.makeText(
+                        ProfileActivity.this,
+                        "Unable to load profile",
+                        Toast.LENGTH_SHORT
+                ).show());
     }
 
-    // ==========================================
-    // LOGOUT
-    // ==========================================
-
     private void logoutUser() {
-
         mAuth.signOut();
-
-        Toast.makeText(
-                ProfileActivity.this,
-                "Logged out successfully",
-                Toast.LENGTH_SHORT
-        ).show();
-
+        Toast.makeText(ProfileActivity.this, "Logged out successfully", Toast.LENGTH_SHORT).show();
         goToLogin();
     }
 
-    // ==========================================
-    // GO TO LOGIN
-    // ==========================================
-
     private void goToLogin() {
-
-        Intent intent = new Intent(
-                ProfileActivity.this,
-                MainActivity.class
-        );
-
-        intent.setFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK |
-                        Intent.FLAG_ACTIVITY_CLEAR_TASK
-        );
-
+        Intent intent = new Intent(ProfileActivity.this, MainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
-
         finish();
     }
 }

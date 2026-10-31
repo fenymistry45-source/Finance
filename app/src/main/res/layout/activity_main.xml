@@ -2,14 +2,14 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FA">
+    android:background="?attr/appBackgroundColor">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp"
-        android:gravity="center_horizontal">
+        android:padding="24dp">
 
         <!-- Logo -->
         <TextView
@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="55dp"
             android:text="Finance AI"
-            android:textColor="#0B8F4D"
+            android:textColor="?attr/primaryColor"
             android:textSize="32sp"
             android:textStyle="bold" />
 
@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Track Every Rupee, Powered by AI"
-            android:textColor="#666666"
+            android:textColor="?attr/textColorSecondary"
             android:textSize="14sp" />
 
         <!-- Login title -->
@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="55dp"
             android:text="Welcome Back!"
-            android:textColor="#222222"
+            android:textColor="?attr/textColorPrimary"
             android:textSize="26sp"
             android:textStyle="bold" />
 
@@ -44,7 +44,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:text="Login to manage your finances"
-            android:textColor="#777777"
+            android:textColor="?attr/textColorSecondary"
             android:textSize="14sp" />
 
         <!-- Email -->
@@ -53,10 +53,12 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:layout_marginTop="30dp"
+            android:background="@drawable/bg_input"
             android:hint="Email"
             android:inputType="textEmailAddress"
             android:padding="15dp"
-            android:backgroundTint="#0B8F4D" />
+            android:textColor="?attr/inputTextColor"
+            android:textColorHint="?attr/inputHintColor" />
 
         <!-- Password -->
         <EditText
@@ -64,10 +66,12 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:layout_marginTop="15dp"
+            android:background="@drawable/bg_input"
             android:hint="Password"
             android:inputType="textPassword"
             android:padding="15dp"
-            android:backgroundTint="#0B8F4D" />
+            android:textColor="?attr/inputTextColor"
+            android:textColorHint="?attr/inputHintColor" />
 
         <!-- Forgot Password -->
         <TextView
@@ -77,7 +81,7 @@
             android:layout_marginTop="12dp"
             android:gravity="end"
             android:text="Forgot Password?"
-            android:textColor="#0B8F4D"
+            android:textColor="?attr/primaryColor"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -87,11 +91,11 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:layout_marginTop="25dp"
+            android:backgroundTint="?attr/primaryColor"
             android:text="Login"
-            android:textColor="#FFFFFF"
+            android:textColor="?attr/buttonTextColor"
             android:textSize="16sp"
-            android:textStyle="bold"
-            android:backgroundTint="#0B8F4D" />
+            android:textStyle="bold" />
 
         <!-- Sign Up -->
         <LinearLayout
@@ -104,14 +108,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Don't have an account? "
-                android:textColor="#666666" />
+                android:textColor="?attr/textColorSecondary" />
 
             <TextView
                 android:id="@+id/tvSignup"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Sign Up"
-                android:textColor="#0B8F4D"
+                android:textColor="?attr/primaryColor"
                 android:textStyle="bold" />
 
         </LinearLayout>
@@ -119,4 +123,3 @@
     </LinearLayout>
 
 </ScrollView>
-

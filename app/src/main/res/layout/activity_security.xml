@@ -1,51 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#F5F7FA">
+    android:background="?attr/appBackgroundColor"
+    android:orientation="vertical">
 
-    <!-- ================= HEADER ================= -->
-
+    <!-- HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="78dp"
-        android:orientation="horizontal"
+        android:background="?attr/cardBackgroundColor"
         android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:background="#FFFFFF">
-
-        <!-- Back Button -->
+        android:paddingEnd="24dp">
 
         <ImageView
             android:id="@+id/btnBack"
             android:layout_width="40dp"
             android:layout_height="40dp"
+            android:clickable="true"
+            android:contentDescription="Back"
+            android:focusable="true"
             android:padding="8dp"
             android:src="@android:drawable/ic_media_previous"
-            android:contentDescription="Back"
-            android:clickable="true"
-            android:focusable="true" />
-
-        <!-- Title -->
+            app:tint="?attr/textColorPrimary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:text="Security"
-            android:textColor="#111827"
+            android:textColor="?attr/textColorPrimary"
             android:textSize="21sp"
             android:textStyle="bold" />
 
     </LinearLayout>
 
-
-    <!-- ================= CONTENT ================= -->
-
+    <!-- CONTENT -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -57,32 +50,28 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingStart="18dp"
-            android:paddingEnd="18dp"
             android:paddingTop="18dp"
+            android:paddingEnd="18dp"
             android:paddingBottom="30dp">
 
-
-            <!-- ================= CHANGE PASSWORD ================= -->
-
+            <!-- CHANGE PASSWORD -->
             <LinearLayout
                 android:id="@+id/layoutChangePassword"
                 android:layout_width="match_parent"
                 android:layout_height="82dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:paddingStart="18dp"
-                android:paddingEnd="18dp"
                 android:background="@drawable/bg_security_card"
                 android:clickable="true"
-                android:focusable="true">
-
-                <!-- Icon -->
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
 
                 <LinearLayout
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:gravity="center"
-                    android:background="@drawable/bg_security_icon">
+                    android:background="@drawable/bg_security_icon"
+                    android:gravity="center">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -92,62 +81,48 @@
 
                 </LinearLayout>
 
-
-                <!-- Text -->
-
                 <TextView
                     android:id="@+id/changepass"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="14dp"
+                    android:layout_weight="1"
                     android:text="Change Password"
-                    android:textColor="#111827"
-                    android:textSize="16sp"
-                    android:textStyle="normal" />
-
-
-                <!-- Arrow -->
+                    android:textColor="?attr/textColorPrimary"
+                    android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:gravity="center"
                     android:text="›"
-                    android:textColor="#9CA3AF"
-                    android:textSize="28sp"
-                    android:gravity="center" />
+                    android:textColor="?attr/textColorSecondary"
+                    android:textSize="28sp" />
 
             </LinearLayout>
-
-
-            <!-- Space -->
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="14dp" />
 
-
-            <!-- ================= FORGOT PASSWORD ================= -->
-
+            <!-- FORGOT PASSWORD -->
             <LinearLayout
                 android:id="@+id/layoutForgotPassword"
                 android:layout_width="match_parent"
                 android:layout_height="82dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:paddingStart="18dp"
-                android:paddingEnd="18dp"
                 android:background="@drawable/bg_security_card"
                 android:clickable="true"
-                android:focusable="true">
-
-                <!-- Icon -->
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
 
                 <LinearLayout
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:gravity="center"
-                    android:background="@drawable/bg_security_icon">
+                    android:background="@drawable/bg_security_icon"
+                    android:gravity="center">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -157,30 +132,23 @@
 
                 </LinearLayout>
 
-
-                <!-- Text -->
-
                 <TextView
                     android:id="@+id/forpass"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="14dp"
+                    android:layout_weight="1"
                     android:text="Forgot Password"
-                    android:textColor="#111827"
-                    android:textSize="16sp"
-                    android:textStyle="normal" />
-
-
-                <!-- Arrow -->
+                    android:textColor="?attr/textColorPrimary"
+                    android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:gravity="center"
                     android:text="›"
-                    android:textColor="#9CA3AF"
-                    android:textSize="28sp"
-                    android:gravity="center" />
+                    android:textColor="?attr/textColorSecondary"
+                    android:textSize="28sp" />
 
             </LinearLayout>
 

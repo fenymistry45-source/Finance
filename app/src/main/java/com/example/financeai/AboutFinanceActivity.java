@@ -11,11 +11,11 @@ public class AboutFinanceActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_about_finance);
 
         btnBack = findViewById(R.id.btnBack);
-
         btnBack.setOnClickListener(v -> finish());
     }
 }

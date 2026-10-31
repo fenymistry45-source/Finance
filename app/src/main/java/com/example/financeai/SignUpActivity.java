@@ -1,4 +1,3 @@
-
 package com.example.financeai;
 
 import android.content.Intent;
@@ -24,6 +23,7 @@ public class SignUpActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sign_up);
 
@@ -38,44 +38,31 @@ public class SignUpActivity extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
 
         btnSignup.setOnClickListener(v -> {
-
             String name = etName.getText().toString().trim();
             String email = etEmail.getText().toString().trim();
             String password = etPassword.getText().toString().trim();
             String confirmPassword = etConfirmPassword.getText().toString().trim();
 
-            if (name.isEmpty() || email.isEmpty() ||
-                    password.isEmpty() || confirmPassword.isEmpty()) {
-
-                Toast.makeText(this,
-                        "Please fill all fields",
-                        Toast.LENGTH_SHORT).show();
+            if (name.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (!password.equals(confirmPassword)) {
-                Toast.makeText(this,
-                        "Passwords do not match",
-                        Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Passwords do not match", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (password.length() < 6) {
-                Toast.makeText(this,
-                        "Password must be at least 6 characters",
-                        Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             mAuth.createUserWithEmailAndPassword(email, password)
                     .addOnCompleteListener(task -> {
-
                         if (task.isSuccessful()) {
-
                             FirebaseUser user = mAuth.getCurrentUser();
-
                             if (user != null) {
-
                                 UserProfileChangeRequest profileUpdates =
                                         new UserProfileChangeRequest.Builder()
                                                 .setDisplayName(name)
@@ -83,45 +70,26 @@ public class SignUpActivity extends AppCompatActivity {
 
                                 user.updateProfile(profileUpdates)
                                         .addOnCompleteListener(profileTask -> {
-
                                             if (profileTask.isSuccessful()) {
-
-                                                Toast.makeText(this,
-                                                        "Account created successfully!",
-                                                        Toast.LENGTH_SHORT).show();
-
-                                                Intent intent = new Intent(
-                                                        SignUpActivity.this,
-                                                        DashboardActivity.class
-                                                );
-
+                                                Toast.makeText(this, "Account created successfully!", Toast.LENGTH_SHORT).show();
+                                                Intent intent = new Intent(SignUpActivity.this, DashboardActivity.class);
                                                 startActivity(intent);
                                                 finish();
-
                                             } else {
-
-                                                Toast.makeText(this,
-                                                        "Profile update failed",
-                                                        Toast.LENGTH_SHORT).show();
+                                                Toast.makeText(this, "Profile update failed", Toast.LENGTH_SHORT).show();
                                             }
                                         });
                             }
                         } else {
-
-                            Toast.makeText(this,
-                                    "Signup failed: " +
-                                            task.getException().getMessage(),
+                            Toast.makeText(this, "Signup failed: " +
+                                            (task.getException() != null ? task.getException().getMessage() : ""),
                                     Toast.LENGTH_LONG).show();
                         }
                     });
         });
 
         tvLogin.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    SignUpActivity.this,
-                    MainActivity.class
-            );
-
+            Intent intent = new Intent(SignUpActivity.this, MainActivity.class);
             startActivity(intent);
             finish();
         });

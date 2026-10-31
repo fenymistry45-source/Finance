@@ -1658,7 +1658,7 @@ public class AIAssistantActivity extends BaseActivity {
         text.setText(message);
 
         text.setTextColor(
-                Color.WHITE
+                ThemeManager.getButtonTextColor(this)
         );
 
         text.setTextSize(15);
@@ -1779,7 +1779,7 @@ public class AIAssistantActivity extends BaseActivity {
         text.setText(message);
 
         text.setTextColor(
-                Color.DKGRAY
+                ThemeManager.getTextPrimaryColor(this)
         );
 
         text.setTextSize(15);

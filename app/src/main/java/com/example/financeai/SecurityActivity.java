@@ -3,6 +3,7 @@ package com.example.financeai;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -12,42 +13,27 @@ public class SecurityActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_security);
 
-        TextView changepass;
-        TextView forpass;
+        TextView changepass = findViewById(R.id.changepass);
+        TextView forpass = findViewById(R.id.forpass);
 
-        changepass = findViewById(R.id.changepass);
-        forpass = findViewById(R.id.forpass);
-
-        // Change Password Page
-        changepass.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                Intent intent = new Intent(
-                        SecurityActivity.this,
-                        ChangePasswordActivity.class
-                );
-
-                startActivity(intent);
-            }
+        changepass.setOnClickListener(v -> {
+            Intent intent = new Intent(SecurityActivity.this, ChangePasswordActivity.class);
+            startActivity(intent);
         });
 
-        // Forgot Password Page
-        forpass.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                Intent intent = new Intent(
-                        SecurityActivity.this,
-                        ForgotPasswordActivity.class
-                );
-
-                startActivity(intent);
-            }
+        forpass.setOnClickListener(v -> {
+            Intent intent = new Intent(SecurityActivity.this, ForgotPasswordActivity.class);
+            startActivity(intent);
         });
+
+        ImageView btnBack = findViewById(R.id.btnBack);
+        if (btnBack != null) {
+            btnBack.setOnClickListener(v -> finish());
+        }
     }
 }

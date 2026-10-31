@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FA"
+    android:background="?attr/appBackgroundColor"
     android:fillViewport="true">
 
     <LinearLayout
@@ -25,7 +24,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Profile"
-                android:textColor="#17202A"
+                android:textColor="?attr/textColorPrimary"
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
@@ -35,7 +34,7 @@
                 android:layout_height="44dp"
                 android:padding="10dp"
                 android:src="@android:drawable/ic_menu_edit"
-                app:tint="#0B8F4D" />
+                app:tint="?attr/primaryColor" />
 
         </LinearLayout>
 
@@ -56,7 +55,7 @@
                 android:background="@drawable/bg_circle_profile"
                 android:gravity="center"
                 android:text="F"
-                android:textColor="@color/black"
+                android:textColor="#FFFFFF"
                 android:textSize="32sp"
                 android:textStyle="bold" />
 
@@ -66,7 +65,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:text="User Name"
-                android:textColor="#17202A"
+                android:textColor="?attr/textColorPrimary"
                 android:textSize="21sp"
                 android:textStyle="bold" />
 
@@ -76,7 +75,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
                 android:text="user@email.com"
-                android:textColor="@color/black"
+                android:textColor="?attr/textColorSecondary"
                 android:textSize="14sp" />
 
         </LinearLayout>
@@ -87,7 +86,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:text="Account"
-            android:textColor="#17202A"
+            android:textColor="?attr/textColorPrimary"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -115,18 +114,17 @@
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:text="Edit Profile"
-                android:textColor="#17202A"
+                android:textColor="?attr/textColorPrimary"
                 android:textSize="16sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="›"
-                android:textColor="#9CA3AF"
+                android:textColor="?attr/textColorSecondary"
                 android:textSize="28sp" />
 
         </LinearLayout>
-
 
 
         <!-- Preferences Section -->
@@ -135,23 +133,74 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:text="Preferences"
-            android:textColor="#17202A"
+            android:textColor="?attr/textColorPrimary"
             android:textSize="18sp"
             android:textStyle="bold" />
 
-        <!-- Notifications -->
+        <!-- App Theme Row -->
+        <LinearLayout
+            android:id="@+id/layoutAppTheme"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_profile_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="🎨"
+                android:textSize="20sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="App Theme"
+                    android:textColor="?attr/textColorPrimary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Customize your appearance"
+                    android:textColor="?attr/textColorSecondary"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="›"
+                android:textColor="?attr/textColorSecondary"
+                android:textSize="28sp" />
+
+        </LinearLayout>
+
         <!-- Notifications -->
         <LinearLayout
             android:id="@+id/layoutNotifications"
             android:layout_width="match_parent"
             android:layout_height="60dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:background="@drawable/bg_profile_item"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="16dp"
-            android:clickable="true"
-            android:focusable="true">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="40dp"
@@ -166,14 +215,14 @@
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:text="Notifications"
-                android:textColor="#17202A"
+                android:textColor="?attr/textColorPrimary"
                 android:textSize="16sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="›"
-                android:textColor="#9CA3AF"
+                android:textColor="?attr/textColorSecondary"
                 android:textSize="28sp" />
 
         </LinearLayout>
@@ -203,14 +252,14 @@
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:text="Security"
-                android:textColor="#17202A"
+                android:textColor="?attr/textColorPrimary"
                 android:textSize="16sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="›"
-                android:textColor="#9CA3AF"
+                android:textColor="?attr/textColorSecondary"
                 android:textSize="28sp" />
 
         </LinearLayout>
@@ -240,14 +289,14 @@
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:text="About Finance AI"
-                android:textColor="#17202A"
+                android:textColor="?attr/textColorPrimary"
                 android:textSize="16sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="›"
-                android:textColor="#9CA3AF"
+                android:textColor="?attr/textColorSecondary"
                 android:textSize="28sp" />
 
         </LinearLayout>
