@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/cardBackgroundColor"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvGoalDialogTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Create Savings Goal"
+        android:textColor="?attr/textColorPrimary"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="Goal Title"
+        android:textColor="?attr/textColorSecondary"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/etGoalTitle"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_input"
+        android:hint="e.g. Emergency Fund"
+        android:padding="10dp"
+        android:textColor="?attr/inputTextColor"
+        android:textColorHint="?attr/inputHintColor"
+        android:textSize="14sp" />
+
+    <!-- Target Amount & Current Saved -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Target Amount (₹)"
+                android:textColor="?attr/textColorSecondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etGoalTargetAmount"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_input"
+                android:hint="50000"
+                android:inputType="numberDecimal"
+                android:padding="10dp"
+                android:textColor="?attr/inputTextColor"
+                android:textColorHint="?attr/inputHintColor"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Current Saved (₹)"
+                android:textColor="?attr/textColorSecondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etGoalSavedAmount"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_input"
+                android:hint="10000"
+                android:inputType="numberDecimal"
+                android:padding="10dp"
+                android:textColor="?attr/inputTextColor"
+                android:textColorHint="?attr/inputHintColor"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Target Date -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Target Date"
+        android:textColor="?attr/textColorSecondary"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/etGoalTargetDate"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_input"
+        android:clickable="true"
+        android:focusable="false"
+        android:hint="Select target date"
+        android:padding="10dp"
+        android:textColor="?attr/inputTextColor"
+        android:textColorHint="?attr/inputHintColor"
+        android:textSize="14sp" />
+
+    <!-- Description -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Description"
+        android:textColor="?attr/textColorSecondary"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/etGoalDescription"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_input"
+        android:gravity="top"
+        android:hint="e.g. 6 months living expenses"
+        android:padding="10dp"
+        android:textColor="?attr/inputTextColor"
+        android:textColorHint="?attr/inputHintColor"
+        android:textSize="14sp" />
+
+    <!-- BUTTONS -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnCancelGoalDialog"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:textColor="?attr/textColorSecondary" />
+
+        <Button
+            android:id="@+id/btnSaveGoalDialog"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:backgroundTint="?attr/primaryColor"
+            android:text="Save Goal"
+            android:textColor="?attr/buttonTextColor"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</LinearLayout>

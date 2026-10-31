@@ -48,6 +48,9 @@ public class ProfileActivity extends BaseActivity {
         tvProfileName = findViewById(R.id.tvProfileName);
         tvProfileEmail = findViewById(R.id.tvProfileEmail);
         tvProfileInitial = findViewById(R.id.tvProfileInitial);
+        if (tvProfileInitial != null) {
+            tvProfileInitial.setTextColor(ThemeManager.getButtonTextColor(this));
+        }
 
         about = findViewById(R.id.about);
         security = findViewById(R.id.security);

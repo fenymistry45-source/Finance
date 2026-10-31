@@ -60,7 +60,7 @@
                 android:background="@drawable/bg_circle_profile"
                 android:gravity="center"
                 android:text="₹"
-                android:textColor="#FFFFFF"
+                android:textColor="?attr/buttonTextColor"
                 android:textSize="42sp"
                 android:textStyle="bold" />
 

@@ -173,226 +173,102 @@ public class NotificationReceiver extends BroadcastReceiver {
     // =========================================================
 
     private void checkBudgetAndNotify(Context context) {
-
-        FirebaseAuth auth =
-                FirebaseAuth.getInstance();
-
+        FirebaseAuth auth = FirebaseAuth.getInstance();
         if (auth.getCurrentUser() == null) {
             return;
         }
 
-        String userId =
-                auth.getCurrentUser().getUid();
+        String userId = auth.getCurrentUser().getUid();
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
 
-        FirebaseFirestore db =
-                FirebaseFirestore.getInstance();
+        Calendar cal = Calendar.getInstance();
+        int currentMonthZero = cal.get(Calendar.MONTH);
+        int currentMonthOne = currentMonthZero + 1;
+        int currentYear = cal.get(Calendar.YEAR);
 
         db.collection("transactions")
                 .whereEqualTo("userId", userId)
                 .get()
-                .addOnSuccessListener(
-                        queryDocumentSnapshots -> {
-
-                            double totalIncome = 0;
-
-                            double totalExpense = 0;
-
-
-                            // -----------------------------------------
-                            // CURRENT MONTH
-                            // -----------------------------------------
-
-                            Calendar calendar =
-                                    Calendar.getInstance();
-
-                            int currentMonth =
-                                    calendar.get(Calendar.MONTH) + 1;
-
-                            int currentYear =
-                                    calendar.get(Calendar.YEAR);
-
-
-                            // -----------------------------------------
-                            // READ TRANSACTIONS
-                            // -----------------------------------------
-
-                            for (
-                                    QueryDocumentSnapshot document :
-                                    queryDocumentSnapshots
-                            ) {
-
-                                String date =
-                                        document.getString("date");
-
-                                if (!isCurrentMonth(
-                                        date,
-                                        currentMonth,
-                                        currentYear
-                                )) {
-                                    continue;
-                                }
-
-
-                                String type =
-                                        document.getString("type");
-
-                                Object amountObject =
-                                        document.get("amount");
-
-
-                                if (amountObject == null ||
-                                        type == null) {
-
-                                    continue;
-                                }
-
-
-                                double amount;
-
-                                try {
-
-                                    amount =
-                                            Double.parseDouble(
-                                                    amountObject.toString()
-                                            );
-
-                                } catch (Exception e) {
-
-                                    continue;
-                                }
-
-
-                                if ("income".equals(type)) {
-
-                                    totalIncome += amount;
-
-                                } else if ("expense".equals(type)) {
-
-                                    totalExpense += amount;
-                                }
-                            }
-
-
-                            // -----------------------------------------
-                            // NO INCOME = NO BUDGET
-                            // -----------------------------------------
-
-                            if (totalIncome <= 0) {
-                                return;
-                            }
-
-
-                            // -----------------------------------------
-                            // CALCULATE PERCENTAGE
-                            // -----------------------------------------
-
-                            double percentage =
-                                    (totalExpense /
-                                            totalIncome) * 100;
-
-
-                            SharedPreferences prefs =
-                                    context.getSharedPreferences(
-                                            "NotificationSettings",
-                                            Context.MODE_PRIVATE
-                                    );
-
-
-                            String monthKey =
-                                    currentYear +
-                                            "_" +
-                                            currentMonth;
-
-
-                            // =========================================
-                            // 100% BUDGET REACHED
-                            // =========================================
-
-                            if (percentage >= 100) {
-
-                                boolean alreadyNotified =
-                                        prefs.getBoolean(
-                                                "budget_100_" + monthKey,
-                                                false
-                                        );
-
-
-                                if (!alreadyNotified) {
-
-                                    NotificationHelper helper =
-                                            new NotificationHelper(
-                                                    context
-                                            );
-
-
-                                    helper.showNotification(
-                                            BUDGET_100_NOTIFICATION_ID,
-                                            "Budget Alert 🚨",
-                                            "You have reached your monthly budget."
-                                    );
-
-
-                                    prefs.edit()
-                                            .putBoolean(
-                                                    "budget_100_" + monthKey,
-                                                    true
-                                            )
-                                            .putBoolean(
-                                                    "budget_80_" + monthKey,
-                                                    true
-                                            )
-                                            .apply();
-                                }
-
-                            }
-
-
-                            // =========================================
-                            // 80% BUDGET USED
-                            // =========================================
-
-                            else if (percentage >= 80) {
-
-                                boolean alreadyNotified =
-                                        prefs.getBoolean(
-                                                "budget_80_" + monthKey,
-                                                false
-                                        );
-
-
-                                if (!alreadyNotified) {
-
-                                    int roundedPercentage =
-                                            (int) Math.round(
-                                                    percentage
-                                            );
-
-
-                                    NotificationHelper helper =
-                                            new NotificationHelper(
-                                                    context
-                                            );
-
-
-                                    helper.showNotification(
-                                            BUDGET_80_NOTIFICATION_ID,
-                                            "Budget Alert ⚠️",
-                                            "You have used "
-                                                    + roundedPercentage
-                                                    + "% of your monthly budget."
-                                    );
-
-
-                                    prefs.edit()
-                                            .putBoolean(
-                                                    "budget_80_" + monthKey,
-                                                    true
-                                            )
-                                            .apply();
-                                }
-                            }
+                .addOnSuccessListener(queryDocumentSnapshots -> {
+                    double income = 0;
+                    double expense = 0;
+
+                    for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
+                        String date = document.getString("date");
+                        if (!isCurrentMonth(date, currentMonthOne, currentYear)) {
+                            continue;
                         }
-                );
+
+                        String type = document.getString("type");
+                        Object amountObject = document.get("amount");
+                        if (amountObject == null || type == null) continue;
+
+                        double amount = 0;
+                        try {
+                            amount = Double.parseDouble(amountObject.toString());
+                        } catch (Exception ignored) {
+                        }
+
+                        if ("income".equalsIgnoreCase(type)) {
+                            income += amount;
+                        } else if ("expense".equalsIgnoreCase(type)) {
+                            expense += amount;
+                        }
+                    }
+
+                    final double totalIncome = income;
+                    final double totalExpense = expense;
+
+                    String budgetDocId = userId + "_" + currentYear + "_" + currentMonthZero;
+                    db.collection("budgets").document(budgetDocId).get()
+                            .addOnSuccessListener(budgetDoc -> {
+                                double plannedLimit = 0;
+                                if (budgetDoc.exists()) {
+                                    Double b = budgetDoc.getDouble("totalBudget");
+                                    if (b != null && b > 0) {
+                                        plannedLimit = b;
+                                    }
+                                }
+
+                                double baseBudget = plannedLimit > 0 ? plannedLimit : totalIncome;
+                                if (baseBudget <= 0) return;
+
+                                double percentage = (totalExpense / baseBudget) * 100;
+                                SharedPreferences prefs = context.getSharedPreferences("NotificationSettings", Context.MODE_PRIVATE);
+                                String monthKey = currentYear + "_" + currentMonthOne;
+
+                                NotificationHelper helper = new NotificationHelper(context);
+
+                                if (percentage >= 100) {
+                                    if (!prefs.getBoolean("budget_100_" + monthKey, false)) {
+                                        helper.showNotification(
+                                                BUDGET_100_NOTIFICATION_ID,
+                                                "Budget Alert 🚨",
+                                                "You have reached " + (int) Math.round(percentage) + "% of your monthly budget limit."
+                                        );
+                                        prefs.edit().putBoolean("budget_100_" + monthKey, true).putBoolean("budget_80_" + monthKey, true).apply();
+                                    }
+                                } else if (percentage >= 80) {
+                                    if (!prefs.getBoolean("budget_80_" + monthKey, false)) {
+                                        helper.showNotification(
+                                                BUDGET_80_NOTIFICATION_ID,
+                                                "Budget Alert ⚠️",
+                                                "You have used " + (int) Math.round(percentage) + "% of your monthly budget limit."
+                                        );
+                                        prefs.edit().putBoolean("budget_80_" + monthKey, true).apply();
+                                    }
+                                } else if (percentage >= 50) {
+                                    if (!prefs.getBoolean("budget_50_" + monthKey, false)) {
+                                        helper.showNotification(
+                                                5001,
+                                                "Budget Notice 📊",
+                                                "You have used 50% of your monthly budget limit."
+                                        );
+                                        prefs.edit().putBoolean("budget_50_" + monthKey, true).apply();
+                                    }
+                                }
+                            });
+                });
     }
 
 

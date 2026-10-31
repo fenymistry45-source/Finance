@@ -46,6 +46,9 @@ public class EditProfileActivity extends AppCompatActivity {
         etName = findViewById(R.id.etName);
         etEmail = findViewById(R.id.etEmail);
         tvEditInitial = findViewById(R.id.tvEditInitial);
+        if (tvEditInitial != null) {
+            tvEditInitial.setTextColor(ThemeManager.getButtonTextColor(this));
+        }
         btnSaveProfile = findViewById(R.id.btnSaveProfile);
         btnBack = findViewById(R.id.btnBack);
 

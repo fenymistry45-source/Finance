@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -17,6 +18,7 @@ import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -81,6 +83,14 @@ public class DashboardActivity extends BaseActivity {
             startActivity(intent);
         });
 
+        View cardOpenBudgetPlanner = findViewById(R.id.cardOpenBudgetPlanner);
+        if (cardOpenBudgetPlanner != null) {
+            cardOpenBudgetPlanner.setOnClickListener(v -> {
+                Intent intent = new Intent(DashboardActivity.this, BudgetPlannerActivity.class);
+                startActivity(intent);
+            });
+        }
+
         // Load user
         loadUser();
 
@@ -140,6 +150,36 @@ public class DashboardActivity extends BaseActivity {
         transactionContainer.addView(emptyText);
     }
 
+    private boolean isCurrentMonthTransaction(QueryDocumentSnapshot document) {
+        Calendar current = Calendar.getInstance();
+        int currentMonth = current.get(Calendar.MONTH);
+        int currentYear = current.get(Calendar.YEAR);
+
+        String dateStr = document.getString("date");
+        if (dateStr != null && !dateStr.trim().isEmpty()) {
+            try {
+                String[] parts = dateStr.trim().split("/");
+                if (parts.length == 3) {
+                    int month = Integer.parseInt(parts[1].trim()) - 1;
+                    int year = Integer.parseInt(parts[2].trim());
+                    return month == currentMonth && year == currentYear;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+
+        Long createdAt = document.getLong("createdAt");
+        if (createdAt != null && createdAt > 0) {
+            Calendar txCalendar = Calendar.getInstance();
+            txCalendar.setTimeInMillis(createdAt);
+            int txMonth = txCalendar.get(Calendar.MONTH);
+            int txYear = txCalendar.get(Calendar.YEAR);
+            return txMonth == currentMonth && txYear == currentYear;
+        }
+
+        return false;
+    }
+
     private void loadTransactions() {
         if (mAuth.getCurrentUser() == null) {
             resetDashboard();
@@ -158,6 +198,10 @@ public class DashboardActivity extends BaseActivity {
                     transactionList.clear();
 
                     for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
+                        if (!isCurrentMonthTransaction(document)) {
+                            continue;
+                        }
+
                         transactionList.add(document);
 
                         Object amountObject = document.get("amount");
@@ -181,7 +225,7 @@ public class DashboardActivity extends BaseActivity {
                         }
                     }
 
-                    if (queryDocumentSnapshots.isEmpty()) {
+                    if (transactionList.isEmpty()) {
                         resetDashboard();
                         return;
                     }
