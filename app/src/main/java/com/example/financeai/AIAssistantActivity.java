@@ -258,45 +258,25 @@ public class AIAssistantActivity extends BaseActivity {
     // =========================================================
 
     private void loadFinancialData() {
-
         if (auth.getCurrentUser() == null) {
-
             Toast.makeText(
                     this,
                     "Please login first",
                     Toast.LENGTH_SHORT
             ).show();
-
             return;
         }
 
-        String userId =
-                auth.getCurrentUser().getUid();
+        String userId = auth.getCurrentUser().getUid();
 
-        db.collection("transactions")
-                .whereEqualTo("userId", userId)
-                .get()
-                .addOnSuccessListener(
-                        this::processTransactions
-                )
-                .addOnFailureListener(e -> {
-
-                    Toast.makeText(
-                            this,
-                            "Unable to load transaction data",
-                            Toast.LENGTH_LONG
-                    ).show();
-                });
+        FinancialRepository.getInstance().getTransactions(userId, false, (list, isFromCache) -> {
+            java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+                processTransactions(list);
+            });
+        });
     }
 
-
-    // =========================================================
-    // PROCESS TRANSACTIONS
-    // =========================================================
-
-    private void processTransactions(
-            QuerySnapshot snapshot) {
-
+    private void processTransactions(List<QueryDocumentSnapshot> snapshot) {
         totalIncome = 0;
 
         totalExpense = 0;
@@ -585,43 +565,19 @@ public class AIAssistantActivity extends BaseActivity {
     private void sendUserMessage(
             String message) {
 
-
-        // Show user message
         addUserMessage(message);
-
-
-        // Save user message
-        saveChatMessage(
-                message,
-                "user"
-        );
-
-
-        // Clear input
+        saveChatMessage(message, "user");
         edtMessage.setText("");
-
-
-        // Keep keyboard open
         edtMessage.requestFocus();
 
-
-        // Generate local AI response
-        String answer =
-                generateAIResponse(message);
-
-
-        // Show AI response
-        addAIMessage(answer);
-
-
-        // Save AI response
-        saveChatMessage(
-                answer,
-                "ai"
-        );
-
-
-        scrollToBottom();
+        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+            String answer = generateAIResponse(message);
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                addAIMessage(answer);
+                saveChatMessage(answer, "ai");
+                scrollToBottom();
+            });
+        });
     }
 
 

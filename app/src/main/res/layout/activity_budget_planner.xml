@@ -6,6 +6,142 @@
     android:background="?attr/appBackgroundColor"
     android:orientation="vertical">
 
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:clickable="true"
+            android:contentDescription="Back"
+            android:focusable="true"
+            android:padding="6dp"
+            android:src="@android:drawable/ic_media_previous"
+            app:tint="?attr/textColorPrimary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Budget Planner"
+                android:textColor="?attr/textColorPrimary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSyncStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✓ Synced"
+                android:textColor="?attr/textColorSecondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Spinner
+            android:id="@+id/spinnerBudgetMonth"
+            android:layout_width="100dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_category"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp" />
+
+        <Spinner
+            android:id="@+id/spinnerBudgetYear"
+            android:layout_width="90dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_category"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp" />
+
+    </LinearLayout>
+
+    <!-- 5 MAIN NAVIGATION TABS -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_report_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:id="@+id/tabOverview"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_report_tab_selected"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="📊 Overview"
+                android:textColor="?attr/buttonTextColor"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabBudget"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="💰 Budget"
+                android:textColor="?attr/textColorSecondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tabGoals"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="🎯 Goals"
+                android:textColor="?attr/textColorSecondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tabPurchase"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="🏍️ Purchase"
+                android:textColor="?attr/textColorSecondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tabAIAdvisor"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="🤖 AI Advisor"
+                android:textColor="?attr/textColorSecondary"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+    </HorizontalScrollView>
+
+    <!-- CONTENT SCROLL AREA -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -16,472 +152,619 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="16dp">
 
-            <!-- HEADER -->
+            <!-- =================================================== -->
+            <!-- SECTION 1: OVERVIEW -->
+            <!-- =================================================== -->
             <LinearLayout
+                android:id="@+id/layoutSectionOverview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:visibility="visible">
 
-                <ImageView
-                    android:id="@+id/btnBack"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:clickable="true"
-                    android:contentDescription="Back"
-                    android:focusable="true"
-                    android:padding="6dp"
-                    android:src="@android:drawable/ic_media_previous"
-                    app:tint="?attr/textColorPrimary" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Budget Planner"
-                        android:textColor="?attr/textColorPrimary"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvSelectedMonthYear"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="October 2026"
-                        android:textColor="?attr/textColorSecondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
-
-                <ImageView
-                    android:id="@+id/btnEditBudget"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/bg_profile_item"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:padding="8dp"
-                    android:src="@android:drawable/ic_menu_edit"
-                    app:tint="?attr/primaryColor" />
-
-            </LinearLayout>
-
-            <!-- MONTH / YEAR SELECTOR -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <Spinner
-                    android:id="@+id/spinnerBudgetMonth"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_category"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp" />
-
-                <Spinner
-                    android:id="@+id/spinnerBudgetYear"
-                    android:layout_width="120dp"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/bg_category"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp" />
-
-            </LinearLayout>
-
-            <!-- MONTHLY BUDGET SUMMARY CARD -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                app:cardBackgroundColor="?attr/primaryColor"
-                app:cardCornerRadius="22dp"
-                app:cardElevation="4dp">
-
-                <LinearLayout
+                <!-- Monthly Budget Summary Card -->
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Monthly Planned Budget"
-                        android:textColor="?attr/buttonTextColor"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:id="@+id/tvPlannedBudget"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="₹0"
-                        android:textColor="?attr/buttonTextColor"
-                        android:textSize="30sp"
-                        android:textStyle="bold" />
+                    app:cardBackgroundColor="?attr/primaryColor"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="3dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:orientation="horizontal">
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Monthly Planned Budget"
+                            android:textColor="?attr/buttonTextColor"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvPlannedBudget"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="₹0"
+                            android:textColor="?attr/buttonTextColor"
+                            android:textSize="28sp"
+                            android:textStyle="bold" />
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal">
 
-                            <TextView
-                                android:layout_width="wrap_content"
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:text="Actual Spent"
-                                android:textColor="?attr/buttonTextColor"
-                                android:textSize="12sp" />
+                                android:layout_weight="1"
+                                android:orientation="vertical">
 
-                            <TextView
-                                android:id="@+id/tvActualSpent"
-                                android:layout_width="wrap_content"
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Total Spent"
+                                    android:textColor="?attr/buttonTextColor"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tvActualSpent"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="₹0"
+                                    android:textColor="?attr/buttonTextColor"
+                                    android:textSize="17sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:text="₹0"
-                                android:textColor="?attr/buttonTextColor"
-                                android:textSize="18sp"
-                                android:textStyle="bold" />
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Remaining"
+                                    android:textColor="?attr/buttonTextColor"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tvBudgetRemaining"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="₹0"
+                                    android:textColor="?attr/buttonTextColor"
+                                    android:textSize="17sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
                         </LinearLayout>
 
-                        <LinearLayout
-                            android:layout_width="0dp"
+                        <ProgressBar
+                            android:id="@+id/progressBudgetUtil"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:layout_marginTop="10dp"
+                            android:max="100"
+                            android:progress="0"
+                            android:progressTint="?attr/buttonTextColor" />
+
+                        <TextView
+                            android:id="@+id/tvBudgetUtilPercent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Remaining"
-                                android:textColor="?attr/buttonTextColor"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:id="@+id/tvBudgetRemaining"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="₹0"
-                                android:textColor="?attr/buttonTextColor"
-                                android:textSize="18sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
+                            android:layout_marginTop="6dp"
+                            android:text="0% Budget Used"
+                            android:textColor="?attr/buttonTextColor"
+                            android:textSize="12sp" />
 
                     </LinearLayout>
 
-                    <ProgressBar
-                        android:id="@+id/progressBudgetUtil"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="10dp"
-                        android:layout_marginTop="12dp"
-                        android:max="100"
-                        android:progress="0"
-                        android:progressTint="?attr/buttonTextColor" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Category Spending Summary -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Category Spending Breakdown"
+                    android:textColor="?attr/textColorPrimary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/containerOverviewCategories"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_white_card"
+                    android:orientation="vertical"
+                    android:padding="14dp" />
+
+                <!-- Upcoming Purchase Goals Summary -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Upcoming Purchase Goals"
+                    android:textColor="?attr/textColorPrimary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/containerOverviewPurchases"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_white_card"
+                    android:orientation="vertical"
+                    android:padding="14dp" />
+
+                <!-- AI Quick Insights Summary -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_white_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <TextView
-                        android:id="@+id/tvBudgetUtilPercent"
                         android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🤖 AI Quick Insights"
+                        android:textColor="?attr/textColorPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvOverviewAiInsights"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="0% Budget Used"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Analyzing financial health and budget progress..."
+                        android:textColor="?attr/textColorSecondary"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- =================================================== -->
+            <!-- SECTION 2: BUDGET (Sub-sections: Monthly, Yearly, Category) -->
+            <!-- =================================================== -->
+            <LinearLayout
+                android:id="@+id/layoutSectionBudget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- SUB-SECTION TOGGLE BAR -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_toggle"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="3dp">
+
+                    <TextView
+                        android:id="@+id/btnSubMonthly"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_transaction_selected"
+                        android:gravity="center"
+                        android:text="Monthly"
+                        android:textColor="?attr/primaryColor"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnSubYearly"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="Yearly"
+                        android:textColor="?attr/textColorSecondary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnSubCategory"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="Category"
+                        android:textColor="?attr/textColorSecondary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <!-- SUB 1: MONTHLY BUDGET VIEW -->
+                <LinearLayout
+                    android:id="@+id/containerSubMonthly"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <Button
+                        android:id="@+id/btnEditMonthlyLimit"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:backgroundTint="?attr/primaryColor"
+                        android:text="✏️ Edit Monthly Budget Limit"
+                        android:textAllCaps="false"
                         android:textColor="?attr/buttonTextColor"
-                        android:textSize="13sp" />
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- MODULES SECTION -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="Financial Planning Modules"
-                android:textColor="?attr/textColorPrimary"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <!-- MODULE 1: Category Budgets -->
-            <LinearLayout
-                android:id="@+id/cardCategoryBudgets"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_white_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/bg_security_icon"
-                    android:gravity="center"
-                    android:text="🏷️"
-                    android:textSize="22sp" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Category-wise Budget"
-                        android:textColor="?attr/textColorPrimary"
-                        android:textSize="16sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:id="@+id/containerMonthlyCategoryList"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Set limits for Food, Travel, Bills, Petrol..."
-                        android:textColor="?attr/textColorSecondary"
-                        android:textSize="13sp" />
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_white_card"
+                        android:orientation="vertical"
+                        android:padding="14dp" />
+
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <!-- SUB 2: YEARLY BUDGET VIEW -->
+                <LinearLayout
+                    android:id="@+id/containerSubYearly"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="?attr/textColorSecondary"
-                    android:textSize="28sp" />
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_white_card"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:id="@+id/tvAnnualBudget"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Annual Budget: ₹0"
+                            android:textColor="?attr/textColorPrimary"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvAnnualSpent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Annual Spent: ₹0"
+                            android:textColor="?attr/expenseColor"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvAnnualSavingsTarget"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Savings Target: ₹0"
+                            android:textColor="?attr/incomeColor"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="240dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_white_card"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <com.github.mikephil.charting.charts.BarChart
+                            android:id="@+id/yearlyBarChart"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnSetAnnualBudget"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="12dp"
+                        android:backgroundTint="?attr/primaryColor"
+                        android:text="Set Annual Budget &amp; Target"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/buttonTextColor"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <!-- SUB 3: CATEGORY BUDGETS VIEW -->
+                <LinearLayout
+                    android:id="@+id/containerSubCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvCategoryBudgetWarning"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="#2AF1AA9B"
+                        android:padding="8dp"
+                        android:text="⚠️ Category budgets sum exceeds total monthly budget!"
+                        android:textColor="?attr/expenseColor"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/containerCategoryBudgetItems"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <Button
+                        android:id="@+id/btnSaveCategoryBudgets"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="12dp"
+                        android:backgroundTint="?attr/primaryColor"
+                        android:text="Save Category Budgets"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/buttonTextColor"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
 
             </LinearLayout>
 
-            <!-- MODULE 2: Yearly Budget Planner -->
+            <!-- =================================================== -->
+            <!-- SECTION 3: GOALS -->
+            <!-- =================================================== -->
             <LinearLayout
-                android:id="@+id/cardYearlyBudget"
+                android:id="@+id/layoutSectionGoals"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_white_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
+                android:orientation="vertical"
+                android:visibility="gone">
 
-                <TextView
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/bg_security_icon"
-                    android:gravity="center"
-                    android:text="📅"
-                    android:textSize="22sp" />
+                <Button
+                    android:id="@+id/btnAddSavingsGoal"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:backgroundTint="?attr/primaryColor"
+                    android:text="+ Add New Savings Goal"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/buttonTextColor"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:id="@+id/containerSectionGoals"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Yearly Budget &amp; Trends"
-                        android:textColor="?attr/textColorPrimary"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Annual savings target &amp; 12-month chart"
-                        android:textColor="?attr/textColorSecondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="?attr/textColorSecondary"
-                    android:textSize="28sp" />
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical" />
 
             </LinearLayout>
 
-            <!-- MODULE 3: Big Purchase Planner -->
+            <!-- =================================================== -->
+            <!-- SECTION 4: PURCHASE -->
+            <!-- =================================================== -->
             <LinearLayout
-                android:id="@+id/cardPurchasePlanner"
+                android:id="@+id/layoutSectionPurchase"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_white_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/bg_security_icon"
-                    android:gravity="center"
-                    android:text="🏍️"
-                    android:textSize="22sp" />
+                android:orientation="vertical"
+                android:visibility="gone">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:orientation="horizontal">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Big Purchase Planner &amp; EMI"
-                        android:textColor="?attr/textColorPrimary"
-                        android:textSize="16sp"
+                    <Button
+                        android:id="@+id/btnAddPurchasePlan"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="?attr/primaryColor"
+                        android:text="+ Add Purchase"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/buttonTextColor"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
-                    <TextView
+                    <Button
+                        android:id="@+id/btnOpenEmiCalc"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Plan for Bike, Car, Laptop, House &amp; EMI"
-                        android:textColor="?attr/textColorSecondary"
-                        android:textSize="13sp" />
+                        android:layout_height="48dp"
+                        android:backgroundTint="?attr/cardBackgroundColor"
+                        android:text="🧮 EMI"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/primaryColor"
+                        android:textStyle="bold" />
+
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:id="@+id/containerSectionPurchases"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="?attr/textColorSecondary"
-                    android:textSize="28sp" />
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical" />
 
             </LinearLayout>
 
-            <!-- MODULE 4: Savings Goals -->
+            <!-- =================================================== -->
+            <!-- SECTION 5: AI ADVISOR -->
+            <!-- =================================================== -->
             <LinearLayout
-                android:id="@+id/cardSavingsGoals"
+                android:id="@+id/layoutSectionAI"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_white_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
+                android:orientation="vertical"
+                android:visibility="gone">
 
-                <TextView
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/bg_security_icon"
-                    android:gravity="center"
-                    android:text="🎯"
-                    android:textSize="22sp" />
+                <Button
+                    android:id="@+id/btnAnalyseSpendingAI"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:backgroundTint="?attr/primaryColor"
+                    android:text="🤖 Analyse My Spending with AI"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/buttonTextColor"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
+                <!-- 1. MONTHLY OVERSPENDING HEALTH -->
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_white_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Savings Goals"
+                        android:text="📊 Monthly Financial Health"
                         android:textColor="?attr/textColorPrimary"
-                        android:textSize="16sp"
+                        android:textSize="15sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:id="@+id/tvAIMonthlyHealth"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Emergency fund, Vacation, Education target"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Tap 'Analyse My Spending' above to run AI financial health evaluation."
                         android:textColor="?attr/textColorSecondary"
                         android:textSize="13sp" />
+
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="?attr/textColorSecondary"
-                    android:textSize="28sp" />
-
-            </LinearLayout>
-
-            <!-- MODULE 5: AI Budget Advisor -->
-            <LinearLayout
-                android:id="@+id/cardAIBudgetAdvisor"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_white_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/bg_security_icon"
-                    android:gravity="center"
-                    android:text="🤖"
-                    android:textSize="22sp" />
-
+                <!-- 2. MONTH-END PREDICTION -->
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_white_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="AI Budget Advisor"
+                        android:text="🔮 Month-End Spending Prediction"
                         android:textColor="?attr/textColorPrimary"
-                        android:textSize="16sp"
+                        android:textSize="15sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:id="@+id/tvAIMonthEndPrediction"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Smart advice, overspending alerts &amp; predictions"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Calculating predicted month-end totals..."
                         android:textColor="?attr/textColorSecondary"
                         android:textSize="13sp" />
+
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <!-- 3. CAN I AFFORD THIS PURCHASE? -->
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="?attr/textColorSecondary"
-                    android:textSize="28sp" />
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_white_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🏍️ Can I Afford This Purchase?"
+                        android:textColor="?attr/textColorPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spinnerAIPurchasePlans"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_category"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp" />
+
+                    <TextView
+                        android:id="@+id/tvAIPurchaseAdvice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Select a planned purchase above to receive AI affordability advice."
+                        android:textColor="?attr/textColorSecondary"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+
+                <!-- 4. HOW CAN I SAVE MORE? -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_white_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="💡 How Can I Save More? (50/30/20 Rule)"
+                        android:textColor="?attr/textColorPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvAISmartSuggestions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Generating smart savings recommendations..."
+                        android:textColor="?attr/textColorSecondary"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
 
             </LinearLayout>
 

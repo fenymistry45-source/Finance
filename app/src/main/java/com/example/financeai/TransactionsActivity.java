@@ -1,23 +1,26 @@
 package com.example.financeai;
 
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.Executors;
 
 public class TransactionsActivity extends BaseActivity {
 
@@ -30,6 +33,7 @@ public class TransactionsActivity extends BaseActivity {
 
     FirebaseAuth mAuth;
     FirebaseFirestore db;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,7 +56,11 @@ public class TransactionsActivity extends BaseActivity {
         Calendar calendar = Calendar.getInstance();
         String monthName = new SimpleDateFormat("MMMM yyyy", Locale.getDefault()).format(calendar.getTime());
         tvMonth.setText(monthName);
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
         loadMonthlyTransactions();
     }
 
@@ -63,43 +71,25 @@ public class TransactionsActivity extends BaseActivity {
 
         String userId = mAuth.getCurrentUser().getUid();
 
-        Calendar startCalendar = Calendar.getInstance();
-        startCalendar.set(Calendar.DAY_OF_MONTH, 1);
-        startCalendar.set(Calendar.HOUR_OF_DAY, 0);
-        startCalendar.set(Calendar.MINUTE, 0);
-        startCalendar.set(Calendar.SECOND, 0);
-        startCalendar.set(Calendar.MILLISECOND, 0);
+        FinancialRepository.getInstance().getTransactions(userId, false, (documents, isFromCache) -> {
+            Executors.newSingleThreadExecutor().execute(() -> {
+                double income = 0;
+                double expense = 0;
 
-        Calendar endCalendar = Calendar.getInstance();
-        endCalendar.set(Calendar.DAY_OF_MONTH, endCalendar.getActualMaximum(Calendar.DAY_OF_MONTH));
-        endCalendar.set(Calendar.HOUR_OF_DAY, 23);
-        endCalendar.set(Calendar.MINUTE, 59);
-        endCalendar.set(Calendar.SECOND, 59);
-        endCalendar.set(Calendar.MILLISECOND, 999);
+                List<QueryDocumentSnapshot> monthDocs = new ArrayList<>();
 
-        long startTime = startCalendar.getTimeInMillis();
-        long endTime = endCalendar.getTimeInMillis();
+                Calendar current = Calendar.getInstance();
+                int currentMonth = current.get(Calendar.MONTH);
+                int currentYear = current.get(Calendar.YEAR);
 
-        db.collection("transactions")
-                .whereEqualTo("userId", userId)
-                .whereGreaterThanOrEqualTo("createdAt", startTime)
-                .whereLessThanOrEqualTo("createdAt", endTime)
-                .orderBy("createdAt", Query.Direction.DESCENDING)
-                .get()
-                .addOnSuccessListener(documents -> {
-                    double income = 0;
-                    double expense = 0;
-
-                    allTransactionContainer.removeAllViews();
-
-                    if (documents.isEmpty()) {
-                        tvMonthIncome.setText("₹0");
-                        tvMonthExpense.setText("₹0");
-                        showEmptyMessage();
-                        return;
-                    }
-
+                if (documents != null) {
                     for (QueryDocumentSnapshot document : documents) {
+                        if (!FinancialRepository.isTransactionInMonthYear(document, currentMonth, currentYear)) {
+                            continue;
+                        }
+
+                        monthDocs.add(document);
+
                         Object amountObject = document.get("amount");
                         String type = document.getString("type");
 
@@ -119,18 +109,39 @@ public class TransactionsActivity extends BaseActivity {
                         } else if ("expense".equals(type)) {
                             expense += amount;
                         }
-
-                        addTransactionCard(document);
                     }
 
-                    tvMonthIncome.setText(formatMoney(income));
-                    tvMonthExpense.setText(formatMoney(expense));
-                })
-                .addOnFailureListener(e -> Toast.makeText(
-                        TransactionsActivity.this,
-                        "Unable to load transactions: " + e.getMessage(),
-                        Toast.LENGTH_LONG
-                ).show());
+                    Collections.sort(monthDocs, (d1, d2) -> {
+                        Long time1 = d1.getLong("createdAt");
+                        Long time2 = d2.getLong("createdAt");
+                        if (time1 == null) time1 = 0L;
+                        if (time2 == null) time2 = 0L;
+                        return time2.compareTo(time1);
+                    });
+                }
+
+                final double finalIncome = income;
+                final double finalExpense = expense;
+
+                mainHandler.post(() -> {
+                    allTransactionContainer.removeAllViews();
+
+                    if (monthDocs.isEmpty()) {
+                        tvMonthIncome.setText("₹0");
+                        tvMonthExpense.setText("₹0");
+                        showEmptyMessage();
+                        return;
+                    }
+
+                    tvMonthIncome.setText(formatMoney(finalIncome));
+                    tvMonthExpense.setText(formatMoney(finalExpense));
+
+                    for (QueryDocumentSnapshot document : monthDocs) {
+                        addTransactionCard(document);
+                    }
+                });
+            });
+        });
     }
 
     private void showEmptyMessage() {

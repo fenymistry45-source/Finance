@@ -121,6 +121,7 @@ public class EditProfileActivity extends AppCompatActivity {
                 .document(uid)
                 .set(profileData, com.google.firebase.firestore.SetOptions.merge())
                 .addOnSuccessListener(unused -> {
+                    FinancialRepository.getInstance().invalidateUserProfile();
                     Toast.makeText(EditProfileActivity.this, "Profile updated successfully", Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(EditProfileActivity.this, ProfileActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);

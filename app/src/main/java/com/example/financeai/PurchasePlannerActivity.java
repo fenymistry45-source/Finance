@@ -69,38 +69,34 @@ public class PurchasePlannerActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        loadPurchasePlans();
+        loadPurchasePlans(false);
     }
 
-    private void loadPurchasePlans() {
+    private void loadPurchasePlans(boolean forceRefresh) {
         if (mAuth.getCurrentUser() == null) {
             return;
         }
 
         String userId = mAuth.getCurrentUser().getUid();
 
-        db.collection("purchase_plans")
-                .whereEqualTo("userId", userId)
-                .get()
-                .addOnSuccessListener(queryDocumentSnapshots -> {
-                    containerPurchasePlans.removeAllViews();
+        FinancialRepository.getInstance().getPurchasePlans(userId, forceRefresh, (queryDocumentSnapshots, isFromCache) -> {
+            containerPurchasePlans.removeAllViews();
 
-                    if (queryDocumentSnapshots.isEmpty()) {
-                        TextView emptyTv = new TextView(this);
-                        emptyTv.setText("No big purchase plans created yet.\nTap '+ Add New Purchase Plan' to plan for a Bike, Car, House, Laptop, etc.");
-                        emptyTv.setTextSize(14);
-                        emptyTv.setTextColor(ThemeManager.getTextSecondaryColor(this));
-                        emptyTv.setPadding(20, 40, 20, 40);
-                        emptyTv.setGravity(android.view.Gravity.CENTER);
-                        containerPurchasePlans.addView(emptyTv);
-                        return;
-                    }
+            if (queryDocumentSnapshots == null || queryDocumentSnapshots.isEmpty()) {
+                TextView emptyTv = new TextView(this);
+                emptyTv.setText("No big purchase plans created yet.\nTap '+ Add New Purchase Plan' to plan for a Bike, Car, House, Laptop, etc.");
+                emptyTv.setTextSize(14);
+                emptyTv.setTextColor(ThemeManager.getTextSecondaryColor(this));
+                emptyTv.setPadding(20, 40, 20, 40);
+                emptyTv.setGravity(android.view.Gravity.CENTER);
+                containerPurchasePlans.addView(emptyTv);
+                return;
+            }
 
-                    for (QueryDocumentSnapshot doc : queryDocumentSnapshots) {
-                        addPurchaseCard(doc);
-                    }
-                })
-                .addOnFailureListener(e -> Toast.makeText(PurchasePlannerActivity.this, "Unable to load purchase plans", Toast.LENGTH_SHORT).show());
+            for (QueryDocumentSnapshot doc : queryDocumentSnapshots) {
+                addPurchaseCard(doc);
+            }
+        });
     }
 
     private void addPurchaseCard(QueryDocumentSnapshot doc) {
@@ -219,8 +215,9 @@ public class PurchasePlannerActivity extends BaseActivity {
                 .document(docId)
                 .delete()
                 .addOnSuccessListener(aVoid -> {
+                    FinancialRepository.getInstance().invalidatePurchasePlans();
                     Toast.makeText(PurchasePlannerActivity.this, "Purchase plan deleted", Toast.LENGTH_SHORT).show();
-                    loadPurchasePlans();
+                    loadPurchasePlans(true);
                 });
     }
 
@@ -343,16 +340,18 @@ public class PurchasePlannerActivity extends BaseActivity {
                 plan.put("createdAt", System.currentTimeMillis());
                 db.collection("purchase_plans").add(plan)
                         .addOnSuccessListener(ref -> {
+                            FinancialRepository.getInstance().invalidatePurchasePlans();
                             Toast.makeText(PurchasePlannerActivity.this, "Purchase plan created!", Toast.LENGTH_SHORT).show();
                             dialog.dismiss();
-                            loadPurchasePlans();
+                            loadPurchasePlans(true);
                         });
             } else {
                 db.collection("purchase_plans").document(existingDoc.getId()).set(plan, com.google.firebase.firestore.SetOptions.merge())
                         .addOnSuccessListener(aVoid -> {
+                            FinancialRepository.getInstance().invalidatePurchasePlans();
                             Toast.makeText(PurchasePlannerActivity.this, "Purchase plan updated!", Toast.LENGTH_SHORT).show();
                             dialog.dismiss();
-                            loadPurchasePlans();
+                            loadPurchasePlans(true);
                         });
             }
         });

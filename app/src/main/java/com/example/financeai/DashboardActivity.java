@@ -1,7 +1,6 @@
 package com.example.financeai;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -9,7 +8,6 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import com.google.firebase.auth.FirebaseAuth;
@@ -18,9 +16,6 @@ import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
@@ -45,8 +40,7 @@ public class DashboardActivity extends BaseActivity {
     FirebaseAuth mAuth;
     FirebaseFirestore db;
 
-    private final List<QueryDocumentSnapshot> transactionList =
-            new ArrayList<>();
+    private final List<QueryDocumentSnapshot> recentTransactions = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,14 +85,12 @@ public class DashboardActivity extends BaseActivity {
             });
         }
 
-        // Load user
-        loadUser();
-
         // Initial values
         resetDashboard();
 
-        // Load transactions
-        loadTransactions();
+        // Load user & transactions
+        loadUser();
+        loadTransactions(false);
     }
 
     private void loadUser() {
@@ -109,22 +101,22 @@ public class DashboardActivity extends BaseActivity {
 
         String userId = mAuth.getCurrentUser().getUid();
 
-        db.collection("users")
-                .document(userId)
-                .get()
-                .addOnSuccessListener(documentSnapshot -> {
-                    if (documentSnapshot.exists()) {
-                        String name = documentSnapshot.getString("name");
-                        if (name != null && !name.trim().isEmpty()) {
-                            tvWelcome.setText("Welcome back, " + name.trim() + " 👋");
-                        } else {
-                            tvWelcome.setText("Welcome back! 👋");
-                        }
-                    } else {
-                        tvWelcome.setText("Welcome back! 👋");
-                    }
-                })
-                .addOnFailureListener(e -> tvWelcome.setText("Welcome back! 👋"));
+        FinancialRepository.getInstance().getUserProfile(userId, false, (doc, isFromCache) -> {
+            if (doc != null && doc.exists()) {
+                String name = doc.getString("name");
+                if (name == null || name.trim().isEmpty()) {
+                    name = doc.getString("fullName");
+                }
+
+                if (name != null && !name.trim().isEmpty()) {
+                    tvWelcome.setText("Welcome back, " + name.trim() + " 👋");
+                } else {
+                    tvWelcome.setText("Welcome back! 👋");
+                }
+            } else {
+                tvWelcome.setText("Welcome back! 👋");
+            }
+        });
     }
 
     private void resetDashboard() {
@@ -150,37 +142,7 @@ public class DashboardActivity extends BaseActivity {
         transactionContainer.addView(emptyText);
     }
 
-    private boolean isCurrentMonthTransaction(QueryDocumentSnapshot document) {
-        Calendar current = Calendar.getInstance();
-        int currentMonth = current.get(Calendar.MONTH);
-        int currentYear = current.get(Calendar.YEAR);
-
-        String dateStr = document.getString("date");
-        if (dateStr != null && !dateStr.trim().isEmpty()) {
-            try {
-                String[] parts = dateStr.trim().split("/");
-                if (parts.length == 3) {
-                    int month = Integer.parseInt(parts[1].trim()) - 1;
-                    int year = Integer.parseInt(parts[2].trim());
-                    return month == currentMonth && year == currentYear;
-                }
-            } catch (Exception ignored) {
-            }
-        }
-
-        Long createdAt = document.getLong("createdAt");
-        if (createdAt != null && createdAt > 0) {
-            Calendar txCalendar = Calendar.getInstance();
-            txCalendar.setTimeInMillis(createdAt);
-            int txMonth = txCalendar.get(Calendar.MONTH);
-            int txYear = txCalendar.get(Calendar.YEAR);
-            return txMonth == currentMonth && txYear == currentYear;
-        }
-
-        return false;
-    }
-
-    private void loadTransactions() {
+    private void loadTransactions(boolean forceRefresh) {
         if (mAuth.getCurrentUser() == null) {
             resetDashboard();
             return;
@@ -188,106 +150,61 @@ public class DashboardActivity extends BaseActivity {
 
         String userId = mAuth.getCurrentUser().getUid();
 
-        db.collection("transactions")
-                .whereEqualTo("userId", userId)
-                .get()
-                .addOnSuccessListener(queryDocumentSnapshots -> {
-                    double totalIncome = 0;
-                    double totalExpense = 0;
+        FinancialRepository.getInstance().getCurrentMonthSummary(userId, forceRefresh, (summary, isFromCache) -> {
+            if (summary == null || (summary.currentMonthTransactions.isEmpty() && summary.totalIncome == 0 && summary.totalExpense == 0)) {
+                resetDashboard();
+                return;
+            }
 
-                    transactionList.clear();
+            recentTransactions.clear();
+            recentTransactions.addAll(summary.recentTransactions);
 
-                    for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
-                        if (!isCurrentMonthTransaction(document)) {
-                            continue;
-                        }
+            tvIncome.setText(formatMoney(summary.totalIncome));
+            tvExpense.setText(formatMoney(summary.totalExpense));
+            tvSavings.setText(formatMoney(summary.savings));
+            tvMonthlyExpense.setText(formatMoney(summary.totalExpense));
 
-                        transactionList.add(document);
+            double budget = summary.totalIncome;
+            double percentage = 0;
 
-                        Object amountObject = document.get("amount");
-                        String type = document.getString("type");
+            if (budget > 0) {
+                percentage = (summary.totalExpense / budget) * 100;
+            }
 
-                        if (amountObject == null || type == null) {
-                            continue;
-                        }
+            if (percentage > 100) {
+                percentage = 100;
+            }
 
-                        double amount;
-                        try {
-                            amount = Double.parseDouble(amountObject.toString());
-                        } catch (Exception e) {
-                            continue;
-                        }
+            int progress = (int) Math.round(percentage);
+            progressBudget.setProgress(progress);
+            tvBudgetPercent.setText(progress + "%");
 
-                        if ("income".equals(type)) {
-                            totalIncome += amount;
-                        } else if ("expense".equals(type)) {
-                            totalExpense += amount;
-                        }
-                    }
+            double remaining = summary.totalIncome - summary.totalExpense;
+            if (remaining < 0) {
+                remaining = 0;
+            }
 
-                    if (transactionList.isEmpty()) {
-                        resetDashboard();
-                        return;
-                    }
+            tvRemaining.setText("Remaining: " + formatMoney(remaining));
 
-                    double savings = totalIncome - totalExpense;
-
-                    tvIncome.setText(formatMoney(totalIncome));
-                    tvExpense.setText(formatMoney(totalExpense));
-                    tvSavings.setText(formatMoney(savings));
-                    tvMonthlyExpense.setText(formatMoney(totalExpense));
-
-                    double budget = totalIncome;
-                    double percentage = 0;
-
-                    if (budget > 0) {
-                        percentage = (totalExpense / budget) * 100;
-                    }
-
-                    if (percentage > 100) {
-                        percentage = 100;
-                    }
-
-                    int progress = (int) Math.round(percentage);
-                    progressBudget.setProgress(progress);
-                    tvBudgetPercent.setText(progress + "%");
-
-                    double remaining = totalIncome - totalExpense;
-                    if (remaining < 0) {
-                        remaining = 0;
-                    }
-
-                    tvRemaining.setText("Remaining: " + formatMoney(remaining));
-
-                    showRecentTransactions();
-                })
-                .addOnFailureListener(e -> Toast.makeText(
-                        DashboardActivity.this,
-                        "Unable to load transactions: " + e.getMessage(),
-                        Toast.LENGTH_SHORT
-                ).show());
+            showRecentTransactions();
+        });
     }
 
     private void showRecentTransactions() {
         transactionContainer.removeAllViews();
 
-        if (transactionList.isEmpty()) {
-            resetDashboard();
+        if (recentTransactions.isEmpty()) {
+            TextView emptyText = new TextView(this);
+            emptyText.setText("No transactions yet");
+            emptyText.setTextSize(15);
+            emptyText.setTextColor(ThemeManager.getTextSecondaryColor(this));
+            emptyText.setGravity(Gravity.CENTER);
+            emptyText.setPadding(20, 30, 20, 30);
+            transactionContainer.addView(emptyText);
             return;
         }
 
-        Collections.sort(transactionList, (d1, d2) -> {
-            Long time1 = d1.getLong("createdAt");
-            Long time2 = d2.getLong("createdAt");
-            if (time1 == null) time1 = 0L;
-            if (time2 == null) time2 = 0L;
-            return time2.compareTo(time1);
-        });
-
-        int count = Math.min(transactionList.size(), 5);
-
-        for (int i = 0; i < count; i++) {
-            QueryDocumentSnapshot document = transactionList.get(i);
+        for (QueryDocumentSnapshot document : recentTransactions) {
             addTransactionCard(document);
         }
     }
@@ -407,9 +324,9 @@ public class DashboardActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (mAuth != null) {
+        if (mAuth != null && mAuth.getCurrentUser() != null) {
             loadUser();
-            loadTransactions();
+            loadTransactions(false);
         }
     }
 }

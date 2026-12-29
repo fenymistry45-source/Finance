@@ -519,6 +519,8 @@ public class AddTransactionActivity extends BaseActivity {
                 .addOnSuccessListener(
                         documentReference -> {
 
+                            FinancialRepository.getInstance().invalidateTransactions();
+
                             Toast.makeText(
                                     AddTransactionActivity.this,
                                     transactionType.equals("expense")

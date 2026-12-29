@@ -4,7 +4,6 @@ import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.graphics.Typeface;
 import android.os.Bundle;
-import android.text.InputType;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -51,38 +50,34 @@ public class SavingsGoalsActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        loadSavingsGoals();
+        loadSavingsGoals(false);
     }
 
-    private void loadSavingsGoals() {
+    private void loadSavingsGoals(boolean forceRefresh) {
         if (mAuth.getCurrentUser() == null) {
             return;
         }
 
         String userId = mAuth.getCurrentUser().getUid();
 
-        db.collection("savings_goals")
-                .whereEqualTo("userId", userId)
-                .get()
-                .addOnSuccessListener(queryDocumentSnapshots -> {
-                    containerSavingsGoals.removeAllViews();
+        FinancialRepository.getInstance().getSavingsGoals(userId, forceRefresh, (queryDocumentSnapshots, isFromCache) -> {
+            containerSavingsGoals.removeAllViews();
 
-                    if (queryDocumentSnapshots.isEmpty()) {
-                        TextView emptyTv = new TextView(this);
-                        emptyTv.setText("No savings goals created yet.\nTap '+ Add New Savings Goal' to set targets for Emergency Fund, Vacation, Education, etc.");
-                        emptyTv.setTextSize(14);
-                        emptyTv.setTextColor(ThemeManager.getTextSecondaryColor(this));
-                        emptyTv.setPadding(20, 40, 20, 40);
-                        emptyTv.setGravity(android.view.Gravity.CENTER);
-                        containerSavingsGoals.addView(emptyTv);
-                        return;
-                    }
+            if (queryDocumentSnapshots == null || queryDocumentSnapshots.isEmpty()) {
+                TextView emptyTv = new TextView(this);
+                emptyTv.setText("No savings goals created yet.\nTap '+ Add New Savings Goal' to set targets for Emergency Fund, Vacation, Education, etc.");
+                emptyTv.setTextSize(14);
+                emptyTv.setTextColor(ThemeManager.getTextSecondaryColor(this));
+                emptyTv.setPadding(20, 40, 20, 40);
+                emptyTv.setGravity(android.view.Gravity.CENTER);
+                containerSavingsGoals.addView(emptyTv);
+                return;
+            }
 
-                    for (QueryDocumentSnapshot doc : queryDocumentSnapshots) {
-                        addGoalCard(doc);
-                    }
-                })
-                .addOnFailureListener(e -> Toast.makeText(SavingsGoalsActivity.this, "Unable to load savings goals", Toast.LENGTH_SHORT).show());
+            for (QueryDocumentSnapshot doc : queryDocumentSnapshots) {
+                addGoalCard(doc);
+            }
+        });
     }
 
     private void addGoalCard(QueryDocumentSnapshot doc) {
@@ -235,9 +230,10 @@ public class SavingsGoalsActivity extends BaseActivity {
                         .document(docId)
                         .set(update, com.google.firebase.firestore.SetOptions.merge())
                         .addOnSuccessListener(aVoid -> {
+                            FinancialRepository.getInstance().invalidateSavingsGoals();
                             Toast.makeText(SavingsGoalsActivity.this, "Contribution added!", Toast.LENGTH_SHORT).show();
                             dialog.dismiss();
-                            loadSavingsGoals();
+                            loadSavingsGoals(true);
                         });
             } catch (Exception e) {
                 Toast.makeText(this, "Enter valid deposit amount", Toast.LENGTH_SHORT).show();
@@ -252,8 +248,9 @@ public class SavingsGoalsActivity extends BaseActivity {
                 .document(docId)
                 .delete()
                 .addOnSuccessListener(aVoid -> {
+                    FinancialRepository.getInstance().invalidateSavingsGoals();
                     Toast.makeText(SavingsGoalsActivity.this, "Goal deleted", Toast.LENGTH_SHORT).show();
-                    loadSavingsGoals();
+                    loadSavingsGoals(true);
                 });
     }
 
@@ -325,16 +322,18 @@ public class SavingsGoalsActivity extends BaseActivity {
                 goal.put("createdAt", System.currentTimeMillis());
                 db.collection("savings_goals").add(goal)
                         .addOnSuccessListener(ref -> {
+                            FinancialRepository.getInstance().invalidateSavingsGoals();
                             Toast.makeText(SavingsGoalsActivity.this, "Savings goal created!", Toast.LENGTH_SHORT).show();
                             dialog.dismiss();
-                            loadSavingsGoals();
+                            loadSavingsGoals(true);
                         });
             } else {
                 db.collection("savings_goals").document(existingDoc.getId()).set(goal, com.google.firebase.firestore.SetOptions.merge())
                         .addOnSuccessListener(aVoid -> {
+                            FinancialRepository.getInstance().invalidateSavingsGoals();
                             Toast.makeText(SavingsGoalsActivity.this, "Savings goal updated!", Toast.LENGTH_SHORT).show();
                             dialog.dismiss();
-                            loadSavingsGoals();
+                            loadSavingsGoals(true);
                         });
             }
         });

@@ -136,7 +136,10 @@ public class ProfileActivity extends BaseActivity {
         if (currentThemeId != ThemeManager.getSavedTheme(this)) {
             currentThemeId = ThemeManager.getSavedTheme(this);
             recreate();
+            return;
         }
+
+        loadUserProfile();
     }
 
     private void loadUserProfile() {
@@ -158,33 +161,26 @@ public class ProfileActivity extends BaseActivity {
 
         String uid = currentUser.getUid();
 
-        db.collection("users")
-                .document(uid)
-                .get()
-                .addOnSuccessListener(documentSnapshot -> {
-                    if (documentSnapshot.exists()) {
-                        String name = documentSnapshot.getString("name");
+        FinancialRepository.getInstance().getUserProfile(uid, false, (documentSnapshot, isFromCache) -> {
+            if (documentSnapshot != null && documentSnapshot.exists()) {
+                String name = documentSnapshot.getString("name");
 
-                        if (name == null || name.trim().isEmpty()) {
-                            name = documentSnapshot.getString("fullName");
-                        }
+                if (name == null || name.trim().isEmpty()) {
+                    name = documentSnapshot.getString("fullName");
+                }
 
-                        if (name != null && !name.trim().isEmpty()) {
-                            name = name.trim();
-                            tvProfileName.setText(name);
-                            String firstLetter = name.substring(0, 1).toUpperCase();
-                            tvProfileInitial.setText(firstLetter);
-                        }
-                    }
-                })
-                .addOnFailureListener(e -> Toast.makeText(
-                        ProfileActivity.this,
-                        "Unable to load profile",
-                        Toast.LENGTH_SHORT
-                ).show());
+                if (name != null && !name.trim().isEmpty()) {
+                    name = name.trim();
+                    tvProfileName.setText(name);
+                    String firstLetter = name.substring(0, 1).toUpperCase();
+                    tvProfileInitial.setText(firstLetter);
+                }
+            }
+        });
     }
 
     private void logoutUser() {
+        FinancialRepository.getInstance().clearCache();
         mAuth.signOut();
         Toast.makeText(ProfileActivity.this, "Logged out successfully", Toast.LENGTH_SHORT).show();
         goToLogin();

@@ -1,8 +1,9 @@
 package com.example.financeai;
 
 import android.app.Dialog;
-import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -30,6 +31,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.Executors;
 
 public class YearlyBudgetActivity extends BaseActivity {
 
@@ -52,6 +54,7 @@ public class YearlyBudgetActivity extends BaseActivity {
 
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     private final String[] monthShortNames = {
             "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -159,26 +162,19 @@ public class YearlyBudgetActivity extends BaseActivity {
                         annualBudget = 0;
                         annualSavingsTarget = 0;
                     }
-                    loadActualYearlyExpenses();
+                    loadActualYearlyExpenses(userId);
                 })
-                .addOnFailureListener(e -> loadActualYearlyExpenses());
+                .addOnFailureListener(e -> loadActualYearlyExpenses(userId));
     }
 
-    private void loadActualYearlyExpenses() {
-        if (mAuth.getCurrentUser() == null) {
-            return;
-        }
+    private void loadActualYearlyExpenses(String userId) {
+        FinancialRepository.getInstance().getTransactions(userId, false, (queryDocumentSnapshots, isFromCache) -> {
+            Executors.newSingleThreadExecutor().execute(() -> {
+                for (int i = 0; i < 12; i++) {
+                    monthlyActualExpenses[i] = 0;
+                }
 
-        String userId = mAuth.getCurrentUser().getUid();
-
-        for (int i = 0; i < 12; i++) {
-            monthlyActualExpenses[i] = 0;
-        }
-
-        db.collection("transactions")
-                .whereEqualTo("userId", userId)
-                .get()
-                .addOnSuccessListener(queryDocumentSnapshots -> {
+                if (queryDocumentSnapshots != null) {
                     for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
                         String type = document.getString("type");
                         if (!"expense".equalsIgnoreCase(type)) {
@@ -196,9 +192,11 @@ public class YearlyBudgetActivity extends BaseActivity {
                             }
                         }
                     }
+                }
 
-                    renderYearlyUI();
-                });
+                mainHandler.post(this::renderYearlyUI);
+            });
+        });
     }
 
     private int getTransactionMonthForYear(QueryDocumentSnapshot doc, int targetYear) {
@@ -304,7 +302,6 @@ public class YearlyBudgetActivity extends BaseActivity {
         yearlyBarChart.getLegend().setTextColor(textSec);
 
         yearlyBarChart.invalidate();
-        yearlyBarChart.animateY(700);
     }
 
     private void showSetAnnualBudgetDialog() {
@@ -359,6 +356,7 @@ public class YearlyBudgetActivity extends BaseActivity {
                     .document(yearlyDocId)
                     .set(yearlyData, com.google.firebase.firestore.SetOptions.merge())
                     .addOnSuccessListener(unused -> {
+                        FinancialRepository.getInstance().invalidateBudgets();
                         Toast.makeText(YearlyBudgetActivity.this, "Annual budget saved!", Toast.LENGTH_SHORT).show();
                         dialog.dismiss();
                         loadYearlyData();

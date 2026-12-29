@@ -2,6 +2,8 @@ package com.example.financeai;
 
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
@@ -24,6 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.Executors;
 
 public class CategoryBudgetsActivity extends BaseActivity {
 
@@ -35,6 +38,7 @@ public class CategoryBudgetsActivity extends BaseActivity {
 
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     private final String[] categories = {
             "Food", "Travel", "Shopping", "Bills", "Petrol", "Grocery", "Other"
@@ -80,74 +84,62 @@ public class CategoryBudgetsActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        loadBudgetsAndTransactions();
+        loadBudgetsAndTransactions(false);
     }
 
-    private void loadBudgetsAndTransactions() {
+    private void loadBudgetsAndTransactions(boolean forceRefresh) {
         if (mAuth.getCurrentUser() == null) {
             return;
         }
 
         String userId = mAuth.getCurrentUser().getUid();
-        String budgetDocId = userId + "_" + selectedYear + "_" + selectedMonth;
 
-        db.collection("budgets")
-                .document(budgetDocId)
-                .get()
-                .addOnSuccessListener(documentSnapshot -> {
-                    categoryBudgetsMap.clear();
+        FinancialRepository.getInstance().getMonthlyBudget(userId, selectedYear, selectedMonth, forceRefresh, (doc, isFromCache) -> {
+            categoryBudgetsMap.clear();
 
-                    if (documentSnapshot.exists()) {
-                        Double total = documentSnapshot.getDouble("totalBudget");
-                        totalMonthlyBudget = total != null ? total : 0;
+            if (doc != null && doc.exists()) {
+                Double total = doc.getDouble("totalBudget");
+                totalMonthlyBudget = total != null ? total : 0;
 
-                        Object catObj = documentSnapshot.get("categoryBudgets");
-                        if (catObj instanceof Map) {
-                            Map<?, ?> rawMap = (Map<?, ?>) catObj;
-                            for (Map.Entry<?, ?> entry : rawMap.entrySet()) {
-                                if (entry.getKey() != null && entry.getValue() != null) {
-                                    try {
-                                        categoryBudgetsMap.put(
-                                                entry.getKey().toString(),
-                                                Double.parseDouble(entry.getValue().toString())
-                                        );
-                                    } catch (Exception ignored) {
-                                    }
-                                }
+                Object catObj = doc.get("categoryBudgets");
+                if (catObj instanceof Map) {
+                    Map<?, ?> rawMap = (Map<?, ?>) catObj;
+                    for (Map.Entry<?, ?> entry : rawMap.entrySet()) {
+                        if (entry.getKey() != null && entry.getValue() != null) {
+                            try {
+                                categoryBudgetsMap.put(
+                                        entry.getKey().toString(),
+                                        Double.parseDouble(entry.getValue().toString())
+                                );
+                            } catch (Exception ignored) {
                             }
                         }
-                    } else {
-                        totalMonthlyBudget = 0;
                     }
+                }
+            } else {
+                totalMonthlyBudget = 0;
+            }
 
-                    loadActualCategoryExpenses();
-                })
-                .addOnFailureListener(e -> loadActualCategoryExpenses());
+            loadActualCategoryExpenses(userId, forceRefresh);
+        });
     }
 
-    private void loadActualCategoryExpenses() {
-        if (mAuth.getCurrentUser() == null) {
-            return;
-        }
+    private void loadActualCategoryExpenses(String userId, boolean forceRefresh) {
+        FinancialRepository.getInstance().getTransactions(userId, forceRefresh, (list, isFromCache) -> {
+            Executors.newSingleThreadExecutor().execute(() -> {
+                categoryActualSpentMap.clear();
+                for (String cat : categories) {
+                    categoryActualSpentMap.put(cat, 0.0);
+                }
 
-        String userId = mAuth.getCurrentUser().getUid();
-        categoryActualSpentMap.clear();
-
-        for (String cat : categories) {
-            categoryActualSpentMap.put(cat, 0.0);
-        }
-
-        db.collection("transactions")
-                .whereEqualTo("userId", userId)
-                .get()
-                .addOnSuccessListener(queryDocumentSnapshots -> {
-                    for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
+                if (list != null) {
+                    for (QueryDocumentSnapshot document : list) {
                         String type = document.getString("type");
                         if (!"expense".equalsIgnoreCase(type)) {
                             continue;
                         }
 
-                        if (isTransactionInMonthYear(document, selectedMonth, selectedYear)) {
+                        if (FinancialRepository.isTransactionInMonthYear(document, selectedMonth, selectedYear)) {
                             String cat = document.getString("category");
                             if (cat == null || cat.trim().isEmpty()) {
                                 cat = "Other";
@@ -164,33 +156,11 @@ public class CategoryBudgetsActivity extends BaseActivity {
                             }
                         }
                     }
-
-                    renderCategoryItems();
-                });
-    }
-
-    private boolean isTransactionInMonthYear(QueryDocumentSnapshot doc, int targetMonth, int targetYear) {
-        String dateStr = doc.getString("date");
-        if (dateStr != null && !dateStr.trim().isEmpty()) {
-            try {
-                String[] parts = dateStr.trim().split("/");
-                if (parts.length == 3) {
-                    int month = Integer.parseInt(parts[1].trim()) - 1;
-                    int year = Integer.parseInt(parts[2].trim());
-                    return month == targetMonth && year == targetYear;
                 }
-            } catch (Exception ignored) {
-            }
-        }
 
-        Long createdAt = doc.getLong("createdAt");
-        if (createdAt != null && createdAt > 0) {
-            Calendar txCalendar = Calendar.getInstance();
-            txCalendar.setTimeInMillis(createdAt);
-            return txCalendar.get(Calendar.MONTH) == targetMonth && txCalendar.get(Calendar.YEAR) == targetYear;
-        }
-
-        return false;
+                mainHandler.post(this::renderCategoryItems);
+            });
+        });
     }
 
     private void renderCategoryItems() {
@@ -354,7 +324,10 @@ public class CategoryBudgetsActivity extends BaseActivity {
         db.collection("budgets")
                 .document(budgetDocId)
                 .set(updateData, com.google.firebase.firestore.SetOptions.merge())
-                .addOnSuccessListener(unused -> Toast.makeText(CategoryBudgetsActivity.this, "Category budgets saved!", Toast.LENGTH_SHORT).show())
+                .addOnSuccessListener(unused -> {
+                    FinancialRepository.getInstance().invalidateBudgets();
+                    Toast.makeText(CategoryBudgetsActivity.this, "Category budgets saved!", Toast.LENGTH_SHORT).show();
+                })
                 .addOnFailureListener(e -> Toast.makeText(CategoryBudgetsActivity.this, "Failed to save: " + e.getMessage(), Toast.LENGTH_SHORT).show());
     }
 
